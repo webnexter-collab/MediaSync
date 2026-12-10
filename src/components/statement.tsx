@@ -47,19 +47,19 @@ export function UnpaidStatement({ rows, docLabel }: { rows: UnpaidRow[]; docLabe
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} className="border-b border-line last:border-0 hover:bg-bg">
-              <td className="px-5 py-3 font-medium text-ink tnum">{r.number}</td>
+              <td className="px-5 py-3 font-medium text-heading tnum">{r.number}</td>
               <td className="px-5 py-3 tnum text-muted">{r.issueDate}</td>
               <td className="px-5 py-3 tnum text-muted">{r.dueDate ?? "—"}</td>
               <td className="px-5 py-3 text-right tnum">{formatFils(r.grandTotalFils, { withSymbol: false })}</td>
               <td className="px-5 py-3 text-right tnum text-muted">{formatFils(r.amountPaidFils, { withSymbol: false })}</td>
-              <td className="px-5 py-3 text-right tnum font-semibold text-ink">{formatFils(r.outstandingFils, { withSymbol: false })}</td>
+              <td className="px-5 py-3 text-right tnum font-semibold text-heading">{formatFils(r.outstandingFils, { withSymbol: false })}</td>
             </tr>
           ))}
         </tbody>
         <tfoot>
           <tr className="border-t-2 border-ink/20 bg-bg font-semibold">
-            <td className="px-5 py-3 text-ink" colSpan={5}>Total outstanding</td>
-            <td className="px-5 py-3 text-right tnum text-ink">{formatFils(total)}</td>
+            <td className="px-5 py-3 text-heading" colSpan={5}>Total outstanding</td>
+            <td className="px-5 py-3 text-right tnum text-heading">{formatFils(total)}</td>
           </tr>
         </tfoot>
       </table>
@@ -95,19 +95,19 @@ export function TransactionsStatement({ txns }: { txns: TxnRow[] }) {
             return (
               <tr key={i} className="border-b border-line last:border-0 hover:bg-bg">
                 <td className="px-5 py-3 tnum text-muted">{t.date}</td>
-                <td className="px-5 py-3 tnum font-medium text-ink">{t.ref}</td>
+                <td className="px-5 py-3 tnum font-medium text-heading">{t.ref}</td>
                 <td className="px-5 py-3 text-muted">{t.description}</td>
                 <td className="px-5 py-3 text-right tnum">{t.debitFils ? formatFils(t.debitFils, { withSymbol: false }) : "—"}</td>
                 <td className="px-5 py-3 text-right tnum">{t.creditFils ? formatFils(t.creditFils, { withSymbol: false }) : "—"}</td>
-                <td className="px-5 py-3 text-right tnum font-semibold text-ink">{formatFils(running, { withSymbol: false })}</td>
+                <td className="px-5 py-3 text-right tnum font-semibold text-heading">{formatFils(running, { withSymbol: false })}</td>
               </tr>
             );
           })}
         </tbody>
         <tfoot>
           <tr className="border-t-2 border-ink/20 bg-bg font-semibold">
-            <td className="px-5 py-3 text-ink" colSpan={5}>Closing balance</td>
-            <td className="px-5 py-3 text-right tnum text-ink">{formatFils(running)}</td>
+            <td className="px-5 py-3 text-heading" colSpan={5}>Closing balance</td>
+            <td className="px-5 py-3 text-right tnum text-heading">{formatFils(running)}</td>
           </tr>
         </tfoot>
       </table>

@@ -56,7 +56,7 @@ export default async function TaxRulesPage() {
               {rows.map((r) => (
                 <tr key={r.id} className="border-b border-line last:border-0 hover:bg-bg">
                   <td className="px-5 py-3">
-                    <Link href={`/tax-rules/${r.id}/edit`} className="font-medium text-ink hover:text-teal-ink">
+                    <Link href={`/tax-rules/${r.id}/edit`} className="font-medium text-heading hover:text-teal-ink">
                       {r.name}
                     </Link>{" "}
                     {r.isDefault && <Badge tone="good">Default</Badge>}

@@ -44,7 +44,7 @@ export function RateCardItems({
 
   return (
     <div className="mt-6">
-      <h2 className="font-display text-lg font-semibold text-ink">Rate card items</h2>
+      <h2 className="font-display text-lg font-semibold text-heading">Rate card items</h2>
       <p className="mt-1 mb-4 text-sm text-muted">Priced offerings that pre-fill Booking Order lines. Prices in {currency}.</p>
 
       {items.length > 0 && (
@@ -65,7 +65,7 @@ export function RateCardItems({
               {items.map((it) => (
                 <tr key={it.id} className="border-b border-line last:border-0">
                   <td className="px-4 py-2.5"><Badge tone="neutral">{MEDIA_LABEL[it.mediaType] ?? it.mediaType}</Badge></td>
-                  <td className="px-4 py-2.5 text-ink">{it.platform ?? "—"}</td>
+                  <td className="px-4 py-2.5 text-heading">{it.platform ?? "—"}</td>
                   <td className="px-4 py-2.5 text-muted">{it.particulars ?? "—"}</td>
                   <td className="px-4 py-2.5 text-muted">{it.uom ?? "—"}</td>
                   <td className="px-4 py-2.5 text-right tnum">{currency} {formatFils(it.unitGrossFils, { withSymbol: false })}</td>

@@ -52,7 +52,7 @@ export default async function RevenueMonthlyReport({ searchParams }: { searchPar
               cum += m.value;
               return (
                 <tr key={i} className="border-b border-line last:border-0 hover:bg-bg">
-                  <td className="px-4 py-2.5 font-medium text-ink">{MONTHS[i]} {year}</td>
+                  <td className="px-4 py-2.5 font-medium text-heading">{MONTHS[i]} {year}</td>
                   <td className="px-4 py-2.5 text-right tnum text-muted">{m.count || "—"}</td>
                   <td className="px-4 py-2.5 text-right tnum font-medium">{formatFils(m.value, { withSymbol: false })}</td>
                   <td className="px-4 py-2.5">

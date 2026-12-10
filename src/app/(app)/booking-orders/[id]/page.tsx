@@ -108,10 +108,10 @@ export default async function BookingOrderView({ params }: { params: Promise<{ i
       <Card>
         <div className="grid grid-cols-2 gap-x-6 gap-y-4 p-6 sm:grid-cols-3">
           {parties.map(([k, v]) => (
-            <div key={k}><div className="text-[10px] uppercase tracking-wide text-muted">{k}</div><div className="mt-0.5 text-sm text-ink">{v || "—"}</div></div>
+            <div key={k}><div className="text-[10px] uppercase tracking-wide text-muted">{k}</div><div className="mt-0.5 text-sm text-heading">{v || "—"}</div></div>
           ))}
-          <div><div className="text-[10px] uppercase tracking-wide text-muted">Currency</div><div className="mt-0.5 text-sm text-ink">{bo.currency}</div></div>
-          <div><div className="text-[10px] uppercase tracking-wide text-muted">Payment Terms</div><div className="mt-0.5 text-sm text-ink">{bo.paymentTerms || "—"}</div></div>
+          <div><div className="text-[10px] uppercase tracking-wide text-muted">Currency</div><div className="mt-0.5 text-sm text-heading">{bo.currency}</div></div>
+          <div><div className="text-[10px] uppercase tracking-wide text-muted">Payment Terms</div><div className="mt-0.5 text-sm text-heading">{bo.paymentTerms || "—"}</div></div>
         </div>
       </Card>
 
@@ -134,8 +134,8 @@ export default async function BookingOrderView({ params }: { params: Promise<{ i
               {lines.map((l, i) => (
                 <tr key={l.id} className="border-b border-line align-top last:border-0">
                   <td className="px-4 py-3 tnum text-muted">{String(i + 1).padStart(2, "0")}</td>
-                  <td className="px-4 py-3"><div className="font-medium text-ink">{l.platform || "—"}</div><Badge tone="neutral">{MEDIA_LABEL[l.mediaType] ?? l.mediaType}</Badge></td>
-                  <td className="px-4 py-3"><div className="font-medium text-ink">{l.particulars || "—"}</div>{l.brandingDetails && <div className="mt-1 max-w-md text-xs text-muted">{l.brandingDetails}</div>}{l.period && <div className="mt-1 text-xs text-muted">{l.period}</div>}{(() => {
+                  <td className="px-4 py-3"><div className="font-medium text-heading">{l.platform || "—"}</div><Badge tone="neutral">{MEDIA_LABEL[l.mediaType] ?? l.mediaType}</Badge></td>
+                  <td className="px-4 py-3"><div className="font-medium text-heading">{l.particulars || "—"}</div>{l.brandingDetails && <div className="mt-1 max-w-md text-xs text-muted">{l.brandingDetails}</div>}{l.period && <div className="mt-1 text-xs text-muted">{l.period}</div>}{(() => {
                     const sch = parseSchedule(l.annexure, l.mediaType);
                     const lab = specLabels(l.mediaType);
                     const spec = [sch.segment && `${lab.segment}: ${sch.segment}`, sch.position && `${lab.position}: ${sch.position}`, sch.duration && `${lab.duration}: ${sch.duration}`].filter(Boolean).join(" · ");
@@ -174,7 +174,7 @@ export default async function BookingOrderView({ params }: { params: Promise<{ i
         </div>
       </div>
 
-      {bo.notes && <div className="mt-4 rounded-xl border border-line bg-surface p-5 text-sm"><div className="text-[10px] uppercase tracking-wide text-muted">Notes</div><p className="mt-1 text-ink">{bo.notes}</p></div>}
+      {bo.notes && <div className="mt-4 rounded-xl border border-line bg-surface p-5 text-sm"><div className="text-[10px] uppercase tracking-wide text-muted">Notes</div><p className="mt-1 text-heading">{bo.notes}</p></div>}
     </div>
   );
 }

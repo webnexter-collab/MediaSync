@@ -74,12 +74,12 @@ export default async function PurchaseOrderDetail({ params }: { params: Promise<
           <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
             <div>
               <div className="text-xs uppercase tracking-wide text-muted">From</div>
-              <div className="mt-1 font-medium text-ink">{company?.name}</div>
+              <div className="mt-1 font-medium text-heading">{company?.name}</div>
               {company?.trn && <div className="text-muted tnum">TRN: {company.trn}</div>}
             </div>
             <div>
               <div className="text-xs uppercase tracking-wide text-muted">Supplier</div>
-              <div className="mt-1 font-medium text-ink">{supp?.name}</div>
+              <div className="mt-1 font-medium text-heading">{supp?.name}</div>
               {supp?.trn && <div className="text-muted tnum">TRN: {supp.trn}</div>}
               {supp?.address && <div className="text-muted">{supp.address}</div>}
             </div>
@@ -119,7 +119,7 @@ export default async function PurchaseOrderDetail({ params }: { params: Promise<
               <Row label="Subtotal" value={formatFils(doc.subtotalFils)} />
               {doc.discountTotalFils > 0 && <Row label="Discount" value={`− ${formatFils(doc.discountTotalFils, { withSymbol: false })}`} />}
               <Row label="VAT" value={formatFils(doc.vatTotalFils)} />
-              <div className="flex justify-between border-t border-line pt-2 text-base font-semibold text-ink">
+              <div className="flex justify-between border-t border-line pt-2 text-base font-semibold text-heading">
                 <dt>Total</dt><dd className="tnum">{formatFils(doc.grandTotalFils)}</dd>
               </div>
               {doc.amountPaidFils > 0 && (

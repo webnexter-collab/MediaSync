@@ -165,7 +165,7 @@ export function ReceiptForm({
                 const over = toFils(num(amounts[inv.id] ?? "")) > inv.outstandingFils;
                 return (
                   <tr key={inv.id} className="border-b border-line last:border-0">
-                    <td className="px-4 py-2.5 font-medium text-ink tnum">{inv.number}</td>
+                    <td className="px-4 py-2.5 font-medium text-heading tnum">{inv.number}</td>
                     <td className="px-4 py-2.5 tnum text-muted">{inv.issueDate}</td>
                     <td className="px-4 py-2.5 text-right tnum">{formatFils(inv.grandTotalFils, { withSymbol: false })}</td>
                     <td className="px-4 py-2.5 text-right tnum">{formatFils(inv.outstandingFils, { withSymbol: false })}</td>
@@ -195,7 +195,7 @@ export function ReceiptForm({
           </table>
           <div className="flex items-center justify-between border-t border-line bg-bg px-4 py-3">
             <span className="text-sm font-medium text-fg">Receipt total</span>
-            <span className="font-display text-lg font-semibold text-ink tnum">{formatFils(totalFils)}</span>
+            <span className="font-display text-lg font-semibold text-heading tnum">{formatFils(totalFils)}</span>
           </div>
         </div>
       )}

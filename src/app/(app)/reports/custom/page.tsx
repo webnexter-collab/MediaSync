@@ -124,7 +124,7 @@ export default async function CustomReport({ searchParams }: { searchParams: Pro
               <tbody>
                 {pivot.rowLabels.map((r) => (
                   <tr key={r} className="border-b border-line last:border-0 hover:bg-bg">
-                    <td className="px-4 py-2.5 text-ink">{displayLabel(rowDim, r)}</td>
+                    <td className="px-4 py-2.5 text-heading">{displayLabel(rowDim, r)}</td>
                     {colDim && pivot.colLabels.map((c) => {
                       const v = pivot.cell(r, c);
                       return <td key={c} className="px-4 py-2.5 text-right tnum text-muted">{v ? fmt(v) : "—"}</td>;

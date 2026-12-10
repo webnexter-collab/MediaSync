@@ -10,6 +10,7 @@ import {
   Globe, Factory, Network, Target, Table2, BarChart3, SlidersHorizontal, type LucideIcon,
 } from "lucide-react";
 import { logout } from "@/actions/auth";
+import { ThemeToggle } from "@/components/theme-toggle";
 import type { Role } from "@/lib/session";
 
 type Item = { href: string; label: string; icon: LucideIcon; financeOnly?: boolean };
@@ -104,34 +105,37 @@ export function Nav({
     .map((g) => ({ ...g, items: g.items.filter((it) => !it.financeOnly || canFinance) }))
     .filter((g) => g.items.length > 0);
   return (
-    <aside className="flex h-screen w-64 shrink-0 flex-col border-r border-line bg-surface">
-      <div className="flex items-center gap-2.5 px-6 py-6">
-        <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-ink to-teal text-white">
-          <ReceiptText size={18} />
-        </div>
-        <div className="flex-1">
-          <div className="font-display text-xl font-semibold leading-none text-ink">MediaSync</div>
-          <div className="mt-1 text-[11px] tracking-wide text-muted">Mindset Media</div>
-        </div>
+    <aside className="relative flex h-screen w-68 shrink-0 flex-col overflow-hidden bg-[#0b0b0c] text-white">
+      {/* soft gold glow behind the logo */}
+      <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(184,149,92,0.28),transparent_65%)] blur-2xl" />
+      <div className="relative flex items-start gap-2 px-6 pb-5 pt-7">
+        <Link href="/" onClick={onNavigate} className="flex-1">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/mindset-logo-white.png" alt="Mindset Media" className="h-9 w-auto" />
+          <div className="mt-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#d6b77d]">
+            <span className="h-px w-5 bg-[#d6b77d]/60" /> MediaSync
+          </div>
+        </Link>
         {onNavigate && (
-          <button onClick={onNavigate} aria-label="Close menu" className="rounded-md p-1 text-muted hover:bg-bg lg:hidden">
+          <button onClick={onNavigate} aria-label="Close menu" className="rounded-md p-1 text-white/60 hover:bg-white/10 hover:text-white lg:hidden">
             <X size={18} />
           </button>
         )}
       </div>
-      <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-2">
+      <nav className="relative flex-1 space-y-6 overflow-y-auto px-3 pb-4 pt-2 [scrollbar-color:rgba(255,255,255,0.15)_transparent]">
         {visible.map((g) => (
           <div key={g.title}>
-            <div className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">{g.title}</div>
+            <div className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35">{g.title}</div>
             <ul className="space-y-0.5">
               {g.items.map((it) => {
-                const active = it.href === "/" ? pathname === "/" : pathname.startsWith(it.href);
+                const active = it.href === "/" ? pathname === "/" : !it.href.includes("?") && pathname.startsWith(it.href);
                 const Icon = it.icon;
                 return (
                   <li key={it.href}>
                     <Link href={it.href} onClick={onNavigate}
-                      className={`group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-ink text-white" : "text-fg hover:bg-bg"}`}>
-                      <Icon size={16} className={active ? "text-white" : "text-muted group-hover:text-ink"} />
+                      className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] transition-all ${active ? "bg-white/[0.08] font-semibold text-white" : "text-white/65 hover:bg-white/[0.05] hover:text-white"}`}>
+                      {active && <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-gradient-to-b from-[#e2c48e] to-[#9a7741]" />}
+                      <Icon size={16} className={active ? "text-[#d6b77d]" : "text-white/40 transition-colors group-hover:text-white/80"} />
                       <span>{it.label}</span>
                     </Link>
                   </li>
@@ -141,24 +145,27 @@ export function Nav({
           </div>
         ))}
       </nav>
-      <div className="border-t border-line px-4 py-3">
-        <div className="mb-2 flex items-center gap-2.5 px-1">
-          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white">
+      <div className="relative border-t border-white/10 px-4 py-4">
+        <div className="mb-3 flex items-center gap-3 px-1">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#e2c48e] to-[#9a7741] text-sm font-semibold text-[#0b0b0c]">
             {(userName || userEmail).slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <div className="truncate text-sm font-medium text-ink">{userName || userEmail}</div>
-            <div className="truncate text-[11px] text-muted">{ROLE_LABEL[role] ?? role}</div>
+            <div className="truncate text-sm font-medium text-white">{userName || userEmail}</div>
+            <div className="truncate text-[11px] text-white/45">{ROLE_LABEL[role] ?? role}</div>
           </div>
         </div>
-        <Link href="/account" onClick={onNavigate} className="mb-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-fg transition-colors hover:bg-bg">
-          <Settings size={15} className="text-muted" /> My account
-        </Link>
-        <form action={logout}>
-          <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-fg transition-colors hover:bg-bg">
-            <LogOut size={15} className="text-muted" /> Sign out
-          </button>
-        </form>
+        <div className="grid grid-cols-3 gap-1">
+          <Link href="/account" onClick={onNavigate} title="My account" className="flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs text-white/65 transition-colors hover:bg-white/[0.07] hover:text-white">
+            <Settings size={14} /> Account
+          </Link>
+          <ThemeToggle className="flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs text-white/65 transition-colors hover:bg-white/[0.07] hover:text-white" showLabel={false} />
+          <form action={logout}>
+            <button title="Sign out" className="flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs text-white/65 transition-colors hover:bg-white/[0.07] hover:text-white">
+              <LogOut size={14} /> Exit
+            </button>
+          </form>
+        </div>
       </div>
     </aside>
   );

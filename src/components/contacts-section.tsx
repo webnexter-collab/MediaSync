@@ -48,7 +48,7 @@ export function ContactsSection({
 
   return (
     <div className="mt-8 border-t border-line pt-6">
-      <h2 className="font-display text-lg font-semibold text-ink">Contacts</h2>
+      <h2 className="font-display text-lg font-semibold text-heading">Contacts</h2>
       <p className="mt-1 mb-4 text-sm text-muted">Key people at this account.</p>
 
       {contacts.length > 0 && (
@@ -66,7 +66,7 @@ export function ContactsSection({
             <tbody>
               {contacts.map((c) => (
                 <tr key={c.id} className="border-b border-line last:border-0">
-                  <td className="px-4 py-2.5 font-medium text-ink">
+                  <td className="px-4 py-2.5 font-medium text-heading">
                     {c.name}{" "}
                     {c.isPrimary && <Badge tone="good">Primary</Badge>}
                   </td>
@@ -79,7 +79,7 @@ export function ContactsSection({
                         <form action={makeContactPrimary.bind(null, c.id, customerId)}>
                           <button
                             title="Make primary"
-                            className="rounded-md p-1.5 text-muted hover:bg-bg hover:text-ink"
+                            className="rounded-md p-1.5 text-muted hover:bg-bg hover:text-heading"
                           >
                             <Star size={15} />
                           </button>

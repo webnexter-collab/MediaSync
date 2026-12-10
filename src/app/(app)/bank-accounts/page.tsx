@@ -53,7 +53,7 @@ export default async function BankAccountsPage() {
             <div className="mt-1 font-display text-3xl font-semibold tnum">{formatFils(totalCash)}</div>
             <div className="mt-1 text-xs text-white/60">{cashAccounts.length} bank & cash accounts</div>
           </div>
-          <div className="rounded-2xl border border-line bg-gradient-to-br from-[#c2894e] to-[#a06c34] p-6 text-white">
+          <div className="rounded-2xl border border-line bg-gradient-to-br from-[#d9bd8a] to-[#a8844b] p-6 text-white">
             <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-white/70"><CreditCard size={14} /> Card outstanding</div>
             <div className="mt-1 font-display text-3xl font-semibold tnum">{formatFils(totalCardOutstanding)}</div>
             <div className="mt-1 text-xs text-white/70">{cardAccounts.length} credit cards</div>
@@ -72,7 +72,7 @@ export default async function BankAccountsPage() {
         <div className="space-y-6">
           {cashAccounts.length > 0 && (
             <Card>
-              <div className="border-b border-line px-5 py-3"><h2 className="font-display text-lg font-semibold text-ink">Bank & cash</h2></div>
+              <div className="border-b border-line px-5 py-3"><h2 className="font-display text-lg font-semibold text-heading">Bank & cash</h2></div>
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
@@ -85,13 +85,13 @@ export default async function BankAccountsPage() {
                   {cashAccounts.map((a) => (
                     <tr key={a.id} className="border-b border-line last:border-0 hover:bg-bg">
                       <td className="px-5 py-3">
-                        <Link href={`/bank-accounts/${a.id}/edit`} className="font-medium text-ink hover:text-teal-ink">{a.name}</Link>
+                        <Link href={`/bank-accounts/${a.id}/edit`} className="font-medium text-heading hover:text-teal-ink">{a.name}</Link>
                         {a.bankName && <div className="text-xs text-muted">{a.bankName}</div>}
                       </td>
                       <td className="px-5 py-3 text-muted">{TYPE_LABEL[a.type]}</td>
                       <td className="px-5 py-3 tnum text-muted">{a.accountNumber ?? a.iban ?? "—"}</td>
                       <td className="px-5 py-3 text-right tnum text-muted">{formatFils(a.openingBalanceFils, { withSymbol: false })}</td>
-                      <td className="px-5 py-3 text-right tnum font-medium text-ink">{formatFils(assetBalance(a), { withSymbol: false })}</td>
+                      <td className="px-5 py-3 text-right tnum font-medium text-heading">{formatFils(assetBalance(a), { withSymbol: false })}</td>
                       <td className="px-5 py-3">{a.isActive ? <Badge tone="good">Active</Badge> : <Badge tone="muted">Inactive</Badge>}</td>
                     </tr>
                   ))}
@@ -102,7 +102,7 @@ export default async function BankAccountsPage() {
 
           {cardAccounts.length > 0 && (
             <Card>
-              <div className="border-b border-line px-5 py-3"><h2 className="font-display text-lg font-semibold text-ink">Credit cards</h2></div>
+              <div className="border-b border-line px-5 py-3"><h2 className="font-display text-lg font-semibold text-heading">Credit cards</h2></div>
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
@@ -121,14 +121,14 @@ export default async function BankAccountsPage() {
                     return (
                       <tr key={a.id} className="border-b border-line last:border-0 hover:bg-bg">
                         <td className="px-5 py-3">
-                          <Link href={`/bank-accounts/${a.id}/edit`} className="font-medium text-ink hover:text-teal-ink">{a.name}</Link>
+                          <Link href={`/bank-accounts/${a.id}/edit`} className="font-medium text-heading hover:text-teal-ink">{a.name}</Link>
                           {a.bankName && <div className="text-xs text-muted">{a.bankName}</div>}
                         </td>
                         <td className="px-5 py-3 tnum text-muted">{a.last4 ? `•••• ${a.last4}` : "—"}</td>
                         <td className="px-5 py-3 text-muted tnum">{a.statementDay ? `stmt ${a.statementDay}` : "—"}{a.dueDay ? ` · due ${a.dueDay}` : ""}</td>
                         <td className="px-5 py-3 text-right tnum text-muted">{formatFils(a.creditLimitFils, { withSymbol: false })}</td>
                         <td className="px-5 py-3 text-right">
-                          <div className="tnum font-medium text-ink">{formatFils(out, { withSymbol: false })}</div>
+                          <div className="tnum font-medium text-heading">{formatFils(out, { withSymbol: false })}</div>
                           <div className="mt-1 ml-auto h-1.5 w-24 overflow-hidden rounded-full bg-line">
                             <div className={`h-full ${util > 80 ? "bg-danger" : "bg-teal"}`} style={{ width: `${util}%` }} />
                           </div>

@@ -44,7 +44,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
     <div className="space-y-6">
       <Card>
         <div className="border-b border-line px-5 py-3">
-          <h2 className="font-display text-lg font-semibold text-ink">Add a user</h2>
+          <h2 className="font-display text-lg font-semibold text-heading">Add a user</h2>
         </div>
         <form ref={formRef} action={formAction} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5">
           {state.message && (
@@ -132,7 +132,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
               }
               return (
                 <tr key={u.id} className="border-b border-line last:border-0">
-                  <td className="px-5 py-3 font-medium text-ink">{u.name}</td>
+                  <td className="px-5 py-3 font-medium text-heading">{u.name}</td>
                   <td className="px-5 py-3 text-muted">{u.email}</td>
                   <td className="px-5 py-3"><Badge tone={ROLE_TONE[u.role] ?? "neutral"}>{ROLE_LABEL[u.role] ?? u.role}</Badge></td>
                   <td className="px-5 py-3">{u.isActive ? <Badge tone="good">Active</Badge> : <Badge tone="muted">Inactive</Badge>}</td>

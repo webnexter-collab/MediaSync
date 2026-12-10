@@ -369,7 +369,7 @@ export function InvoiceForm({
               <dt className="text-muted">VAT</dt>
               <dd className="tnum">{formatFils(totals.vatTotalFils)}</dd>
             </div>
-            <div className="mt-2 flex justify-between border-t border-line pt-2 text-base font-semibold text-ink">
+            <div className="mt-2 flex justify-between border-t border-line pt-2 text-base font-semibold text-heading">
               <dt>Total</dt>
               <dd className="tnum">{formatFils(totals.grandTotalFils)}</dd>
             </div>

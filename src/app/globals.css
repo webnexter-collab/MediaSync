@@ -1,23 +1,49 @@
 @import "tailwindcss";
 
+/*
+ * Mindset Media — monochrome + champagne gold.
+ *   ink       = dark surfaces (buttons, active pills, totals panels); stays dark in both themes
+ *   heading   = strongest text colour (flips to cream in dark mode)
+ *   teal      = the gold accent (name kept for compatibility)
+ *   teal-ink  = gold for text/links on the page background
+ */
 @theme {
-  --color-ink: #10233f;
-  --color-ink-2: #1f3a5f;
-  --color-teal: #0e7c86;
-  --color-teal-ink: #0a5f66;
-  --color-bg: #f6f5f1;
+  --color-ink: #141414;
+  --color-ink-2: #2b2b2e;
+  --color-heading: #121212;
+  --color-teal: #9a7741;
+  --color-teal-ink: #80612f;
+  --color-bg: #f6f4ef;
   --color-surface: #ffffff;
-  --color-line: #e4e6ea;
-  --color-line-2: #d7dbe0;
-  --color-fg: #1f2733;
-  --color-muted: #6b7280;
+  --color-line: #ebe7df;
+  --color-line-2: #ddd7cb;
+  --color-fg: #1c1b19;
+  --color-muted: #7a746a;
   --color-danger: #b3261e;
-  --color-good: #0e7c86;
+  --color-good: #2f7a57;
 
   --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  --radius: 10px;
+  --radius: 12px;
+}
+
+/* Dark theme: set on <html data-theme="dark"> by the theme script/toggle. */
+:root[data-theme="dark"] {
+  --color-ink: #8a6a38;
+  --color-ink-2: #9b7a45;
+  --color-heading: #f1ece2;
+  --color-teal: #a8844b;
+  --color-teal-ink: #d6b77d;
+  --color-bg: #0e0e0f;
+  --color-surface: #17171a;
+  --color-line: #27272b;
+  --color-line-2: #34343a;
+  --color-fg: #e8e3d9;
+  --color-muted: #9b958a;
+  --color-danger: #f0766d;
+  --color-good: #63c294;
+  color-scheme: dark;
 }
 
 * {
@@ -34,8 +60,13 @@ body {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-sans);
-  font-feature-settings: "tnum" 1, "ss01" 1;
+  font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-teal) 28%, transparent);
 }
 
 /* tabular numerals for money/data */
@@ -45,14 +76,98 @@ body {
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
 }
 
-/* subtle field focus ring */
+/* field focus ring in gold */
+.field {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
 .field:focus {
   outline: none;
   border-color: var(--color-teal);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-teal) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-teal) 20%, transparent);
+}
+:root[data-theme="dark"] .field {
+  background-color: #1c1c20;
+}
+:root[data-theme="dark"] select.field option {
+  background: #1c1c20;
+  color: var(--color-fg);
+}
+
+/* Table header rows read as quiet labels */
+main thead tr {
+  letter-spacing: 0.06em;
+}
+
+/* thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-muted) 40%, transparent) transparent;
+}
+
+/* ---------------- Login page ---------------- */
+.ms-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.ms-aurora-a {
+  width: 520px; height: 520px; left: -140px; top: -120px;
+  background: radial-gradient(circle at 30% 30%, #b8955c, transparent 65%);
+  animation: ms-drift-a 18s ease-in-out infinite alternate;
+}
+.ms-aurora-b {
+  width: 460px; height: 460px; right: -160px; bottom: -140px;
+  background: radial-gradient(circle at 60% 60%, #7d5f2e, transparent 65%);
+  animation: ms-drift-b 22s ease-in-out infinite alternate;
+}
+.ms-aurora-c {
+  width: 300px; height: 300px; left: 40%; top: 45%;
+  background: radial-gradient(circle, #e9dcc2, transparent 70%);
+  opacity: 0.18;
+  animation: ms-drift-c 26s ease-in-out infinite alternate;
+}
+@keyframes ms-drift-a { to { transform: translate(120px, 90px) scale(1.15); } }
+@keyframes ms-drift-b { to { transform: translate(-110px, -80px) scale(1.1); } }
+@keyframes ms-drift-c { to { transform: translate(-80px, 60px) scale(1.25); } }
+
+/* fine film grain over the brand panel */
+.ms-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* faint grid lines */
+.ms-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.ms-rise {
+  animation: ms-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ms-rise-2 { animation-delay: 0.08s; }
+.ms-rise-3 { animation-delay: 0.16s; }
+.ms-rise-4 { animation-delay: 0.24s; }
+@keyframes ms-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-aurora, .ms-rise { animation: none !important; }
 }
 
 /* ---------------- Demo mode deterrents ---------------- */
@@ -76,7 +191,7 @@ body {
   left: 0;
   right: 0;
   z-index: 60;
-  background: #10233f;
+  background: #0b0b0c;
   color: #fff;
   text-align: center;
   font-size: 12px;
@@ -84,7 +199,7 @@ body {
   padding: 8px 12px;
 }
 @media (min-width: 1024px) {
-  .demo-banner { left: 16rem; } /* clear the sidebar on desktop */
+  .demo-banner { left: 17rem; } /* clear the sidebar on desktop */
 }
 
 /* Wide data tables scroll horizontally inside their card on small screens */
@@ -112,7 +227,7 @@ body {
   transform: rotate(-30deg);
   font-size: 13px;
   font-weight: 600;
-  color: #10233f;
+  color: var(--color-heading);
   white-space: nowrap;
 }
 
@@ -122,9 +237,9 @@ body {
   z-index: 70;
   display: grid;
   place-items: center;
-  background: rgba(246, 245, 241, 0.85);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
   backdrop-filter: blur(14px);
-  color: #10233f;
+  color: var(--color-heading);
   font-size: 14px;
   font-weight: 500;
 }

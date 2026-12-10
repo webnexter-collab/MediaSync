@@ -127,7 +127,7 @@ export function PaymentForm({
                 const over = toFils(num(amounts[o.id] ?? "")) > o.outstandingFils;
                 return (
                   <tr key={o.id} className="border-b border-line last:border-0">
-                    <td className="px-4 py-2.5 font-medium text-ink tnum">{o.number}</td>
+                    <td className="px-4 py-2.5 font-medium text-heading tnum">{o.number}</td>
                     <td className="px-4 py-2.5 tnum text-muted">{o.issueDate}</td>
                     <td className="px-4 py-2.5 text-right tnum">{formatFils(o.grandTotalFils, { withSymbol: false })}</td>
                     <td className="px-4 py-2.5 text-right tnum">{formatFils(o.outstandingFils, { withSymbol: false })}</td>
@@ -150,7 +150,7 @@ export function PaymentForm({
           </table>
           <div className="flex items-center justify-between border-t border-line bg-bg px-4 py-3">
             <span className="text-sm font-medium text-fg">Payment total</span>
-            <span className="font-display text-lg font-semibold text-ink tnum">{formatFils(totalFils)}</span>
+            <span className="font-display text-lg font-semibold text-heading tnum">{formatFils(totalFils)}</span>
           </div>
         </div>
       )}

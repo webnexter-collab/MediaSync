@@ -142,12 +142,12 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl border border-line bg-surface p-4">
             <div className="text-[10px] uppercase tracking-wide text-muted">Bookings</div>
-            <div className="mt-1 font-display text-2xl font-semibold text-ink tnum">{rows.length}</div>
+            <div className="mt-1 font-display text-2xl font-semibold text-heading tnum">{rows.length}</div>
           </div>
           {currencies.map(([cur, v]) => (
             <div key={cur} className="rounded-xl border border-line bg-surface p-4">
               <div className="text-[10px] uppercase tracking-wide text-muted">Approved revenue · {cur}</div>
-              <div className="mt-1 font-display text-2xl font-semibold text-ink tnum">{formatFils(v.revenue, { currency: cur })}</div>
+              <div className="mt-1 font-display text-2xl font-semibold text-heading tnum">{formatFils(v.revenue, { currency: cur })}</div>
               <div className="mt-0.5 text-xs text-muted">{v.count} BO · net {formatFils(v.net, { withSymbol: false })}</div>
             </div>
           ))}
@@ -181,7 +181,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id} className="border-b border-line last:border-0 hover:bg-bg">
-                    <td className="px-3 py-2.5"><Link href={`/booking-orders/${r.id}`} className="font-medium text-ink hover:text-teal-ink">{r.number}</Link></td>
+                    <td className="px-3 py-2.5"><Link href={`/booking-orders/${r.id}`} className="font-medium text-heading hover:text-teal-ink">{r.number}</Link></td>
                     <td className="px-3 py-2.5 tnum text-muted">{(r.revenueMonth ?? r.receiptDate ?? r.issueDate).slice(0, 7)}</td>
                     <td className="px-3 py-2.5 tnum text-muted">{r.clientBoRef ?? "—"}</td>
                     <td className="px-3 py-2.5 text-muted">{r.buName ?? "—"}</td>

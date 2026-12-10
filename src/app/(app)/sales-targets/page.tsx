@@ -86,13 +86,13 @@ export default async function SalesTargetsPage({ searchParams }: { searchParams:
                 <form action={saveSalesTargets.bind(null, s.id, year)} className="p-5">
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <div className="font-medium text-ink">{s.name}</div>
+                      <div className="font-medium text-heading">{s.name}</div>
                       <div className="text-xs text-muted">{s.buName ?? "No unit"} · {year}</div>
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
                         <div className="text-[10px] uppercase tracking-wide text-muted">Saved annual</div>
-                        <div className="tnum text-sm font-semibold text-ink">{formatFils(annualFils, { currency, withSymbol: true })}</div>
+                        <div className="tnum text-sm font-semibold text-heading">{formatFils(annualFils, { currency, withSymbol: true })}</div>
                       </div>
                       <label className="flex items-center gap-1.5 text-xs text-muted">Currency
                         <input name="currency" defaultValue={currency} maxLength={3} disabled={readOnly} className="field h-8 w-16 rounded-md border border-line-2 bg-surface px-2 text-center text-xs uppercase disabled:opacity-60" />

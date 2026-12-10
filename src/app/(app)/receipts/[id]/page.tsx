@@ -64,11 +64,11 @@ export default async function ReceiptDetail({ params }: { params: Promise<{ id: 
           <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
             <div>
               <div className="text-xs uppercase tracking-wide text-muted">Received by</div>
-              <div className="mt-1 font-medium text-ink">{company?.name}</div>
+              <div className="mt-1 font-medium text-heading">{company?.name}</div>
             </div>
             <div>
               <div className="text-xs uppercase tracking-wide text-muted">Received from</div>
-              <div className="mt-1 font-medium text-ink">{cust?.name}</div>
+              <div className="mt-1 font-medium text-heading">{cust?.name}</div>
             </div>
           </div>
 
@@ -99,7 +99,7 @@ export default async function ReceiptDetail({ params }: { params: Promise<{ id: 
                 <tr key={i} className="border-b border-line">
                   <td className="py-2.5 pr-3">
                     {a.invoiceId ? (
-                      <Link href={`/invoices/${a.invoiceId}`} className="text-ink hover:text-teal-ink tnum">
+                      <Link href={`/invoices/${a.invoiceId}`} className="text-heading hover:text-teal-ink tnum">
                         {a.invoiceNumber}
                       </Link>
                     ) : (
@@ -113,7 +113,7 @@ export default async function ReceiptDetail({ params }: { params: Promise<{ id: 
           </table>
 
           <div className="mt-4 flex justify-end">
-            <div className="flex w-64 justify-between border-t border-line pt-2 text-base font-semibold text-ink">
+            <div className="flex w-64 justify-between border-t border-line pt-2 text-base font-semibold text-heading">
               <span>Total received</span>
               <span className="tnum">{formatFils(receipt.amountFils)}</span>
             </div>

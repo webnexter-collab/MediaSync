@@ -69,7 +69,7 @@ export default async function PurchaseOrdersPage() {
               {rows.map((d) => (
                 <tr key={d.id} className="border-b border-line last:border-0 hover:bg-bg">
                   <td className="px-5 py-3">
-                    <Link href={`/purchase-orders/${d.id}`} className="font-medium text-ink hover:text-teal-ink tnum">
+                    <Link href={`/purchase-orders/${d.id}`} className="font-medium text-heading hover:text-teal-ink tnum">
                       {d.number}
                     </Link>
                   </td>

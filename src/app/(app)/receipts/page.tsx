@@ -70,7 +70,7 @@ export default async function ReceiptsPage() {
               {rows.map((p) => (
                 <tr key={p.id} className="border-b border-line last:border-0 hover:bg-bg">
                   <td className="px-5 py-3">
-                    <Link href={`/receipts/${p.id}`} className="font-medium text-ink hover:text-teal-ink tnum">
+                    <Link href={`/receipts/${p.id}`} className="font-medium text-heading hover:text-teal-ink tnum">
                       {p.number}
                     </Link>
                   </td>

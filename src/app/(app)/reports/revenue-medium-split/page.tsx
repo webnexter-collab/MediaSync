@@ -39,10 +39,10 @@ export default async function RevenueMediumSplitReport({ searchParams }: { searc
       <ReportFilters basePath="/reports/revenue-medium-split" units={units} bu={sp.bu} year={String(year)} month={sp.month} currency={currency} years={years} showMonth />
       <ReportExportButtons reportKey="medium-split" query={query} />
 
-      <h2 className="mb-2 mt-2 font-display text-base font-semibold text-ink">Client × Medium</h2>
+      <h2 className="mb-2 mt-2 font-display text-base font-semibold text-heading">Client × Medium</h2>
       <Card><div className="overflow-x-auto"><RankTable columns={["Client", "Media"]} rows={clientMedium} currency={currency} /></div></Card>
 
-      <h2 className="mb-2 mt-6 font-display text-base font-semibold text-ink">Agency × Medium</h2>
+      <h2 className="mb-2 mt-6 font-display text-base font-semibold text-heading">Agency × Medium</h2>
       <Card><div className="overflow-x-auto"><RankTable columns={["Agency", "Media"]} rows={agencyMedium} currency={currency} /></div></Card>
     </div>
   );

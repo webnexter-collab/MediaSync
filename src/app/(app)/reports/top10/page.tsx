@@ -25,13 +25,13 @@ export default async function Top10Report({ searchParams }: { searchParams: Prom
       <ReportFilters basePath="/reports/top10" units={units} bu={sp.bu} year={String(year)} month={sp.month} currency={currency} years={years} showMonth />
       <ReportExportButtons reportKey="top10" query={query} />
 
-      <h2 className="mb-2 font-display text-base font-semibold text-ink">Top 10 Agencies</h2>
+      <h2 className="mb-2 font-display text-base font-semibold text-heading">Top 10 Agencies</h2>
       <Card><RankTable columns={["Agency"]} rows={topAgencies} currency={currency} /></Card>
 
-      <h2 className="mb-2 mt-6 font-display text-base font-semibold text-ink">Top 10 Clients</h2>
+      <h2 className="mb-2 mt-6 font-display text-base font-semibold text-heading">Top 10 Clients</h2>
       <Card><RankTable columns={["Client"]} rows={topClients} currency={currency} /></Card>
 
-      <h2 className="mb-2 mt-6 font-display text-base font-semibold text-ink">Top 10 Campaigns</h2>
+      <h2 className="mb-2 mt-6 font-display text-base font-semibold text-heading">Top 10 Campaigns</h2>
       <Card><RankTable columns={["Campaign"]} rows={topCampaigns} currency={currency} /></Card>
     </div>
   );

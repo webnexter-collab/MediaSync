@@ -422,7 +422,7 @@ export function BookingOrderForm({
       {/* Schedule (Annexure) — layout follows each line's media */}
       <div className="rounded-xl border border-line bg-surface p-5">
         <div className="mb-3 flex items-baseline justify-between">
-          <h3 className="font-display text-base font-semibold text-ink">Schedule (Annexure)</h3>
+          <h3 className="font-display text-base font-semibold text-heading">Schedule (Annexure)</h3>
           <span className="text-xs text-muted">The layout follows the media of each line; switch the view if needed.</span>
         </div>
         <div className="space-y-5">
@@ -434,7 +434,7 @@ export function BookingOrderForm({
             return (
               <div key={i} className="border-t border-line pt-4 first:border-0 first:pt-0">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <div className="truncate text-sm font-medium text-ink">
+                  <div className="truncate text-sm font-medium text-heading">
                     Line {i + 1} · {MEDIA_LABEL[l.mediaType] ?? l.mediaType}{l.platform ? ` · ${l.platform}` : ""}{l.particulars ? ` — ${l.particulars}` : ""}
                   </div>
                   <div className="flex items-center gap-1">
@@ -444,7 +444,7 @@ export function BookingOrderForm({
                         {GRAN_LABEL[g]}
                       </button>
                     ))}
-                    <span className="ml-2 text-xs text-muted">Total <span className="tnum font-semibold text-ink">{total}</span></span>
+                    <span className="ml-2 text-xs text-muted">Total <span className="tnum font-semibold text-heading">{total}</span></span>
                   </div>
                 </div>
 

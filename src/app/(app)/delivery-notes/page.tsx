@@ -63,7 +63,7 @@ export default async function DeliveryNotesPage() {
               {rows.map((d) => (
                 <tr key={d.id} className="border-b border-line last:border-0 hover:bg-bg">
                   <td className="px-5 py-3">
-                    <Link href={`/delivery-notes/${d.id}`} className="font-medium text-ink hover:text-teal-ink tnum">
+                    <Link href={`/delivery-notes/${d.id}`} className="font-medium text-heading hover:text-teal-ink tnum">
                       {d.number}
                     </Link>
                   </td>

@@ -59,7 +59,7 @@ export default async function ProformaInvoicesPage() {
             <tbody>
               {rows.map((d) => (
                 <tr key={d.id} className="border-b border-line last:border-0 hover:bg-bg">
-                  <td className="px-5 py-3"><Link href={`/proforma-invoices/${d.id}`} className="font-medium text-ink hover:text-teal-ink tnum">{d.number}</Link></td>
+                  <td className="px-5 py-3"><Link href={`/proforma-invoices/${d.id}`} className="font-medium text-heading hover:text-teal-ink tnum">{d.number}</Link></td>
                   <td className="px-5 py-3">{d.customerName ?? "—"}</td>
                   <td className="px-5 py-3 tnum text-muted">{d.reference ?? "—"}</td>
                   <td className="px-5 py-3 tnum text-muted">{d.issueDate}</td>

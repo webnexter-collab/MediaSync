@@ -30,7 +30,7 @@ export function AgingTable({
         {BUCKET_KEYS.map((b) => (
           <div key={b} className="rounded-xl border border-line bg-surface p-4">
             <div className="text-xs uppercase tracking-wide text-muted">{BUCKET_LABELS[b]}</div>
-            <div className="mt-1 font-display text-xl font-semibold text-ink tnum">
+            <div className="mt-1 font-display text-xl font-semibold text-heading tnum">
               {formatFils(totals[b], { withSymbol: false })}
             </div>
           </div>
@@ -54,7 +54,7 @@ export function AgingTable({
             {rows.map((r) => (
               <tr key={r.partyId} className="border-b border-line last:border-0 hover:bg-bg">
                 <td className="px-5 py-3">
-                  <Link href={`${statementBase}?${partyParam}=${r.partyId}`} className="font-medium text-ink hover:text-teal-ink">
+                  <Link href={`${statementBase}?${partyParam}=${r.partyId}`} className="font-medium text-heading hover:text-teal-ink">
                     {r.partyName}
                   </Link>
                 </td>
@@ -63,17 +63,17 @@ export function AgingTable({
                     {r.buckets[b] > 0 ? formatFils(r.buckets[b], { withSymbol: false }) : "—"}
                   </td>
                 ))}
-                <td className="px-5 py-3 text-right tnum font-semibold text-ink">{formatFils(r.total, { withSymbol: false })}</td>
+                <td className="px-5 py-3 text-right tnum font-semibold text-heading">{formatFils(r.total, { withSymbol: false })}</td>
               </tr>
             ))}
           </tbody>
           <tfoot>
             <tr className="border-t-2 border-ink/20 bg-bg font-semibold">
-              <td className="px-5 py-3 text-ink">Total</td>
+              <td className="px-5 py-3 text-heading">Total</td>
               {BUCKET_KEYS.map((b) => (
-                <td key={b} className="px-4 py-3 text-right tnum text-ink">{formatFils(totals[b], { withSymbol: false })}</td>
+                <td key={b} className="px-4 py-3 text-right tnum text-heading">{formatFils(totals[b], { withSymbol: false })}</td>
               ))}
-              <td className="px-5 py-3 text-right tnum text-ink">{formatFils(grand, { withSymbol: false })}</td>
+              <td className="px-5 py-3 text-right tnum text-heading">{formatFils(grand, { withSymbol: false })}</td>
             </tr>
           </tfoot>
         </table>

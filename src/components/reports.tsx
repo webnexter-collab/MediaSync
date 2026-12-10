@@ -76,7 +76,7 @@ export function KpiCard({ label, value, sub }: { label: string; value: string; s
   return (
     <div className="rounded-xl border border-line bg-surface p-4">
       <div className="text-[10px] uppercase tracking-wide text-muted">{label}</div>
-      <div className="mt-1 font-display text-2xl font-semibold text-ink tnum">{value}</div>
+      <div className="mt-1 font-display text-2xl font-semibold text-heading tnum">{value}</div>
       {sub && <div className="mt-0.5 text-xs text-muted">{sub}</div>}
     </div>
   );
@@ -115,7 +115,7 @@ export function RankTable({
             <tr key={r.label + i} className="border-b border-line last:border-0 hover:bg-bg">
               <td className="px-4 py-2.5 tnum text-muted">{i + 1}</td>
               {(r.cells ?? [r.label]).map((c, j) => (
-                <td key={j} className="px-4 py-2.5 text-ink">{c || "—"}</td>
+                <td key={j} className="px-4 py-2.5 text-heading">{c || "—"}</td>
               ))}
               <td className="px-4 py-2.5 text-right tnum text-muted">{r.count ?? "—"}</td>
               <td className="px-4 py-2.5 text-right tnum font-medium">{formatFils(r.value, { withSymbol: false })}</td>

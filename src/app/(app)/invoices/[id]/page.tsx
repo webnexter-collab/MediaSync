@@ -123,12 +123,12 @@ export default async function InvoiceDetail({
           <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
             <div>
               <div className="text-xs uppercase tracking-wide text-muted">From</div>
-              <div className="mt-1 font-medium text-ink">{company?.name}</div>
+              <div className="mt-1 font-medium text-heading">{company?.name}</div>
               {company?.trn && <div className="text-muted tnum">TRN: {company.trn}</div>}
             </div>
             <div>
               <div className="text-xs uppercase tracking-wide text-muted">Bill to</div>
-              <div className="mt-1 font-medium text-ink">{cust?.name}</div>
+              <div className="mt-1 font-medium text-heading">{cust?.name}</div>
               {cust?.trn && <div className="text-muted tnum">TRN: {cust.trn}</div>}
               {cust?.billingAddress && <div className="text-muted">{cust.billingAddress}</div>}
             </div>
@@ -172,7 +172,7 @@ export default async function InvoiceDetail({
                 <Row label="Discount" value={`− ${formatFils(doc.discountTotalFils, { withSymbol: false })}`} />
               )}
               <Row label="VAT" value={formatFils(doc.vatTotalFils, { currency: doc.currency })} />
-              <div className="flex justify-between border-t border-line pt-2 text-base font-semibold text-ink">
+              <div className="flex justify-between border-t border-line pt-2 text-base font-semibold text-heading">
                 <dt>Total</dt>
                 <dd className="tnum">{formatFils(doc.grandTotalFils, { currency: doc.currency })}</dd>
               </div>

@@ -52,7 +52,7 @@ export default async function IndustriesPage() {
                 return (
                   <details key={n.id} className="rounded-lg border border-line bg-surface">
                     <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-sm">
-                      <span className="font-medium text-ink">{n.name}</span>
+                      <span className="font-medium text-heading">{n.name}</span>
                       <span className="text-xs text-muted">{list.length} {list.length === 1 ? "category" : "categories"}</span>
                     </summary>
                     <div className="border-t border-line px-4 py-3">

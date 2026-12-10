@@ -35,8 +35,8 @@ export default async function PaymentDetail({ params }: { params: Promise<{ id: 
       <Card>
         <div className="p-6">
           <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-            <div><div className="text-xs uppercase tracking-wide text-muted">Paid by</div><div className="mt-1 font-medium text-ink">{company?.name}</div></div>
-            <div><div className="text-xs uppercase tracking-wide text-muted">Paid to</div><div className="mt-1 font-medium text-ink">{supp?.name}</div></div>
+            <div><div className="text-xs uppercase tracking-wide text-muted">Paid by</div><div className="mt-1 font-medium text-heading">{company?.name}</div></div>
+            <div><div className="text-xs uppercase tracking-wide text-muted">Paid to</div><div className="mt-1 font-medium text-heading">{supp?.name}</div></div>
           </div>
           <div className="mb-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
             <div><div className="text-xs uppercase tracking-wide text-muted">Date</div><div className="mt-0.5 tnum text-fg">{pay.paymentDate}</div></div>
@@ -53,14 +53,14 @@ export default async function PaymentDetail({ params }: { params: Promise<{ id: 
             <tbody>
               {allocs.map((a, i) => (
                 <tr key={i} className="border-b border-line">
-                  <td className="py-2.5 pr-3">{a.poId ? <Link href={`/purchase-orders/${a.poId}`} className="text-ink hover:text-teal-ink tnum">{a.poNumber}</Link> : "—"}</td>
+                  <td className="py-2.5 pr-3">{a.poId ? <Link href={`/purchase-orders/${a.poId}`} className="text-heading hover:text-teal-ink tnum">{a.poNumber}</Link> : "—"}</td>
                   <td className="py-2.5 pl-3 text-right tnum">{formatFils(a.amountAllocatedFils, { withSymbol: false })}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <div className="mt-4 flex justify-end">
-            <div className="flex w-64 justify-between border-t border-line pt-2 text-base font-semibold text-ink">
+            <div className="flex w-64 justify-between border-t border-line pt-2 text-base font-semibold text-heading">
               <span>Total paid</span><span className="tnum">{formatFils(pay.amountFils)}</span>
             </div>
           </div>

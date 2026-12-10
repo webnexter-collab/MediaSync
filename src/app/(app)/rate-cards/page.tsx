@@ -55,7 +55,7 @@ export default async function RateCardsPage() {
             <tbody>
               {rows.map((c) => (
                 <tr key={c.id} className="border-b border-line last:border-0 hover:bg-bg">
-                  <td className="px-5 py-3"><Link href={`/rate-cards/${c.id}`} className="font-medium text-ink hover:text-teal-ink">{c.name}</Link></td>
+                  <td className="px-5 py-3"><Link href={`/rate-cards/${c.id}`} className="font-medium text-heading hover:text-teal-ink">{c.name}</Link></td>
                   <td className="px-5 py-3 tnum text-muted">{c.currency}</td>
                   <td className="px-5 py-3 tnum text-muted">{c.validFrom ?? "—"}{c.validTo ? ` → ${c.validTo}` : ""}</td>
                   <td className="px-5 py-3 text-right tnum">{c.itemCount}</td>

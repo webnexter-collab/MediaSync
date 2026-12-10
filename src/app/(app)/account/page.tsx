@@ -16,12 +16,12 @@ export default async function AccountPage() {
     <div>
       <PageHeader title="My account" subtitle="Your profile and password." />
       <div className="mb-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card><div className="p-5"><div className="text-xs uppercase tracking-wide text-muted">Name</div><div className="mt-1 font-medium text-ink">{session.name}</div></div></Card>
-        <Card><div className="p-5"><div className="text-xs uppercase tracking-wide text-muted">Email</div><div className="mt-1 font-medium text-ink">{session.email}</div></div></Card>
-        <Card><div className="p-5"><div className="text-xs uppercase tracking-wide text-muted">Role</div><div className="mt-1 font-medium text-ink">{ROLE_LABEL[session.role] ?? session.role}</div></div></Card>
+        <Card><div className="p-5"><div className="text-xs uppercase tracking-wide text-muted">Name</div><div className="mt-1 font-medium text-heading">{session.name}</div></div></Card>
+        <Card><div className="p-5"><div className="text-xs uppercase tracking-wide text-muted">Email</div><div className="mt-1 font-medium text-heading">{session.email}</div></div></Card>
+        <Card><div className="p-5"><div className="text-xs uppercase tracking-wide text-muted">Role</div><div className="mt-1 font-medium text-heading">{ROLE_LABEL[session.role] ?? session.role}</div></div></Card>
       </div>
       <Card>
-        <div className="border-b border-line px-5 py-3"><h2 className="font-display text-lg font-semibold text-ink">Change password</h2></div>
+        <div className="border-b border-line px-5 py-3"><h2 className="font-display text-lg font-semibold text-heading">Change password</h2></div>
         <div className="p-5">
           <ChangePasswordForm action={changePassword} />
         </div>

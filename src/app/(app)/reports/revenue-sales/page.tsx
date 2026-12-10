@@ -73,10 +73,10 @@ export default async function RevenueBySalesReport({ searchParams }: { searchPar
             )}
             {table.map((r) => {
               const pct = r.pct;
-              const tone = pct == null ? "text-muted" : pct >= 100 ? "text-teal-ink" : pct >= 70 ? "text-ink" : "text-danger";
+              const tone = pct == null ? "text-muted" : pct >= 100 ? "text-teal-ink" : pct >= 70 ? "text-heading" : "text-danger";
               return (
                 <tr key={r.name} className="border-b border-line last:border-0 hover:bg-bg">
-                  <td className="px-4 py-2.5 font-medium text-ink">{r.name}</td>
+                  <td className="px-4 py-2.5 font-medium text-heading">{r.name}</td>
                   <td className="px-4 py-2.5 text-right tnum text-muted">{formatFils(r.target, { withSymbol: false })}</td>
                   <td className="px-4 py-2.5 text-right tnum font-medium">{formatFils(r.ach, { withSymbol: false })}</td>
                   <td className={`px-4 py-2.5 text-right tnum ${r.variance < 0 ? "text-danger" : "text-teal-ink"}`}>{formatFils(r.variance, { withSymbol: false })}</td>

@@ -84,7 +84,7 @@ export default async function SuppliersPage({
                   <td className="px-5 py-3">
                     <Link
                       href={`/suppliers/${s.id}/edit`}
-                      className="font-medium text-ink hover:text-teal-ink"
+                      className="font-medium text-heading hover:text-teal-ink"
                     >
                       {s.code}
                     </Link>

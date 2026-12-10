@@ -77,7 +77,7 @@ export default async function ItemsPage({
               {rows.map((it) => (
                 <tr key={it.id} className="border-b border-line last:border-0 hover:bg-bg">
                   <td className="px-5 py-3">
-                    <Link href={`/items/${it.id}/edit`} className="font-medium text-ink hover:text-teal-ink">
+                    <Link href={`/items/${it.id}/edit`} className="font-medium text-heading hover:text-teal-ink">
                       {it.code}
                     </Link>
                   </td>

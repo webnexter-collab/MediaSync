@@ -62,7 +62,7 @@ export default async function AssetsPage() {
             <tbody>
               {rows.map((c) => (
                 <tr key={c.id} className="border-b border-line last:border-0 hover:bg-bg">
-                  <td className="px-5 py-3"><Link href={`/media-channels/${c.id}/edit`} className="font-medium text-ink hover:text-teal-ink">{c.name}</Link></td>
+                  <td className="px-5 py-3"><Link href={`/media-channels/${c.id}/edit`} className="font-medium text-heading hover:text-teal-ink">{c.name}</Link></td>
                   <td className="px-5 py-3 text-muted">{c.buName ?? "—"}</td>
                   <td className="px-5 py-3"><div className="flex flex-wrap gap-1">{mediaList(c.allowedMedia, c.mediaType).map((m) => <Badge key={m} tone="neutral">{MEDIA_LABEL[m] ?? m}</Badge>)}</div></td>
                   <td className="px-5 py-3 tnum text-muted">{c.code}</td>

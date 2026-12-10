@@ -65,7 +65,7 @@ export default async function BookingOrdersPage({ searchParams }: { searchParams
             <tbody>
               {rows.map((b) => (
                 <tr key={b.id} className="border-b border-line last:border-0 hover:bg-bg">
-                  <td className="px-5 py-3"><Link href={`/booking-orders/${b.id}`} className="font-medium text-ink hover:text-teal-ink">{b.number}</Link></td>
+                  <td className="px-5 py-3"><Link href={`/booking-orders/${b.id}`} className="font-medium text-heading hover:text-teal-ink">{b.number}</Link></td>
                   <td className="px-5 py-3">{b.toName ?? "—"}</td>
                   <td className="px-5 py-3 text-muted">{b.campaign ?? "—"}</td>
                   <td className="px-5 py-3 tnum text-muted">{b.issueDate}</td>

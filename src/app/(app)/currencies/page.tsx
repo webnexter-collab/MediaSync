@@ -60,7 +60,7 @@ export default async function CurrenciesPage() {
               {rows.map((c) => (
                 <tr key={c.id} className="border-b border-line last:border-0 hover:bg-bg">
                   <td className="px-5 py-3">
-                    <Link href={`/currencies/${c.id}/edit`} className="font-medium text-ink hover:text-teal-ink">
+                    <Link href={`/currencies/${c.id}/edit`} className="font-medium text-heading hover:text-teal-ink">
                       {c.code}
                     </Link>{" "}
                     {c.code === baseCurrency && <Badge tone="neutral">Base</Badge>}
