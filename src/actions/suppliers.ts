@@ -1,6 +1,6 @@
 "use server";
 
-import { assertCanWrite } from "@/lib/auth";
+import { assertStaffWrite } from "@/lib/auth";
 
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -34,7 +34,7 @@ export async function createSupplier(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createSupplier");
   const parsed = parse(formData);
   if (!parsed.success) {
     return { ok: false, errors: parsed.error.flatten().fieldErrors };
@@ -71,7 +71,7 @@ export async function updateSupplier(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: updateSupplier");
   const parsed = parse(formData);
   if (!parsed.success) {
     return { ok: false, errors: parsed.error.flatten().fieldErrors };
@@ -104,7 +104,7 @@ export async function updateSupplier(
 }
 
 export async function toggleSupplierActive(id: number, isActive: boolean) {
-  await assertCanWrite();
+  await assertStaffWrite("staff: toggleSupplierActive");
   await db
     .update(suppliers)
     .set({ isActive })

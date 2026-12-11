@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { taxRules } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
+import { assertAdmin } from "@/lib/auth";
 import { taxRuleSchema, type FormState } from "@/lib/validators";
 import { describeDbError } from "@/lib/db-error";
 
@@ -35,7 +35,7 @@ async function clearOtherDefaults(exceptId?: number) {
 }
 
 export async function createTaxRule(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertAdmin("admin: createTaxRule");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;
@@ -62,7 +62,7 @@ export async function updateTaxRule(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateTaxRule");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;

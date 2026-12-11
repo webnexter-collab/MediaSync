@@ -1,6 +1,6 @@
 "use server";
 
-import { assertCanWrite } from "@/lib/auth";
+import { assertFinanceWrite } from "@/lib/auth";
 
 import { and, eq, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -39,7 +39,7 @@ function parse(formData: FormData): { ok: true; data: SupplierPaymentInput } | {
 }
 
 export async function createSupplierPayment(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertFinanceWrite("finance: createSupplierPayment");
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;

@@ -1,6 +1,6 @@
 "use server";
 
-import { assertCanWrite } from "@/lib/auth";
+import { assertStaffWrite } from "@/lib/auth";
 
 import { and, eq, asc } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -53,7 +53,7 @@ function lineRows(documentId: number, data: DeliveryNoteInput) {
 }
 
 export async function createDeliveryNote(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createDeliveryNote");
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;
@@ -88,7 +88,7 @@ export async function createDeliveryNote(_prev: FormState, formData: FormData): 
 }
 
 export async function updateDeliveryNote(id: number, _prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: updateDeliveryNote");
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;
@@ -117,7 +117,7 @@ export async function updateDeliveryNote(id: number, _prev: FormState, formData:
 
 // "sent" is used to mean issued/delivered for delivery notes.
 export async function setDeliveryNoteStatus(id: number, status: "draft" | "sent" | "cancelled") {
-  await assertCanWrite();
+  await assertStaffWrite("staff: setDeliveryNoteStatus");
   await db
     .update(documents)
     .set({ status, updatedAt: new Date() })
@@ -128,7 +128,7 @@ export async function setDeliveryNoteStatus(id: number, status: "draft" | "sent"
 
 /** Create a delivery note from an invoice (copies customer + line descriptions/quantities). */
 export async function createDeliveryNoteFromInvoice(invoiceId: number) {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createDeliveryNoteFromInvoice");
   const [inv] = await db
     .select()
     .from(documents)

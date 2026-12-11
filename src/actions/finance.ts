@@ -4,18 +4,14 @@ import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { agencyGroups, companies, employees, expenses } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
-import { canSeeFinance } from "@/lib/session";
+import { assertFinanceWrite } from "@/lib/auth";
+import { audit } from "@/lib/audit";
 import { toFils } from "@/lib/money";
 
 const COMPANY_ID = 1;
 
 /** Finance data (revenue share, payroll, expenses) is Admin / Accounts only. */
-async function assertFinance() {
-  const session = await assertCanWrite();
-  if (!canSeeFinance(session.role)) throw new Error("Only Admin or Accounts can change finance data.");
-  return session;
-}
+const assertFinance = (what = "finance") => assertFinanceWrite(what);
 
 const txt = (f: FormData, k: string) => {
   const v = String(f.get(k) ?? "").trim();
@@ -44,18 +40,21 @@ function revalidateFinance() {
 /* ---------------- Revenue share settings ---------------- */
 
 export async function setRevenueSharePct(formData: FormData): Promise<void> {
-  await assertFinance();
+  const s = await assertFinance("revenue share %");
   const pct = pctOrNull(formData, "pct");
   if (pct == null) return;
   await db.update(companies).set({ revenueSharePct: pct }).where(eq(companies.id, COMPANY_ID));
+  await audit({ action: "finance.share_changed", userId: s.userId, email: s.email, detail: `revenue share ${pct}%` });
   revalidateFinance();
 }
 
 export async function setAgencyGroupVr(groupId: number, formData: FormData): Promise<void> {
-  await assertFinance();
+  const s = await assertFinance("agency VR %");
+  const vr = pctOrNull(formData, "vr");
+  await audit({ action: "finance.vr_changed", userId: s.userId, email: s.email, entity: "agency_group", entityId: groupId, detail: `VR ${vr ?? "none"}` });
   await db
     .update(agencyGroups)
-    .set({ vrPct: pctOrNull(formData, "vr") })
+    .set({ vrPct: vr })
     .where(and(eq(agencyGroups.id, groupId), eq(agencyGroups.companyId, COMPANY_ID)));
   revalidateFinance();
 }
@@ -96,7 +95,8 @@ export async function updateEmployee(id: number, formData: FormData): Promise<vo
 }
 
 export async function deleteEmployee(id: number): Promise<void> {
-  await assertFinance();
+  const s = await assertFinance("delete employee");
+  await audit({ action: "finance.employee_deleted", userId: s.userId, email: s.email, entity: "employee", entityId: id });
   await db.delete(employees).where(and(eq(employees.id, id), eq(employees.companyId, COMPANY_ID)));
   revalidateFinance();
 }
@@ -122,7 +122,8 @@ export async function createExpense(formData: FormData): Promise<void> {
 }
 
 export async function deleteExpense(id: number): Promise<void> {
-  await assertFinance();
+  const s = await assertFinance("delete expense");
+  await audit({ action: "finance.expense_deleted", userId: s.userId, email: s.email, entity: "expense", entityId: id });
   await db.delete(expenses).where(and(eq(expenses.id, id), eq(expenses.companyId, COMPANY_ID)));
   revalidateFinance();
 }

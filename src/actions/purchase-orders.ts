@@ -1,6 +1,6 @@
 "use server";
 
-import { assertCanWrite } from "@/lib/auth";
+import { assertStaffWrite } from "@/lib/auth";
 
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -76,7 +76,7 @@ function lineRows(documentId: number, data: InvoiceInput) {
 }
 
 export async function createPurchaseOrder(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createPurchaseOrder");
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;
@@ -118,7 +118,7 @@ export async function createPurchaseOrder(_prev: FormState, formData: FormData):
 }
 
 export async function updatePurchaseOrder(id: number, _prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: updatePurchaseOrder");
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;
@@ -156,7 +156,7 @@ export async function setPurchaseOrderStatus(
   id: number,
   status: "draft" | "sent" | "cancelled",
 ) {
-  await assertCanWrite();
+  await assertStaffWrite("staff: setPurchaseOrderStatus");
   await db
     .update(documents)
     .set({ status, updatedAt: new Date() })

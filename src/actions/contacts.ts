@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { contacts } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
+import { assertStaffWrite } from "@/lib/auth";
 import { contactSchema, type FormState } from "@/lib/validators";
 import { describeDbError } from "@/lib/db-error";
 
@@ -15,7 +15,7 @@ export async function createContact(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createContact");
   const parsed = contactSchema.safeParse({
     name: formData.get("name"),
     role: formData.get("role"),
@@ -52,7 +52,7 @@ export async function createContact(
 }
 
 export async function deleteContact(id: number, customerId: number) {
-  await assertCanWrite();
+  await assertStaffWrite("staff: deleteContact");
   await db
     .delete(contacts)
     .where(and(eq(contacts.id, id), eq(contacts.companyId, COMPANY_ID)));
@@ -60,7 +60,7 @@ export async function deleteContact(id: number, customerId: number) {
 }
 
 export async function makeContactPrimary(id: number, customerId: number) {
-  await assertCanWrite();
+  await assertStaffWrite("staff: makeContactPrimary");
   await db
     .update(contacts)
     .set({ isPrimary: false })

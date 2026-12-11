@@ -1,6 +1,6 @@
 "use server";
 
-import { assertCanWrite } from "@/lib/auth";
+import { assertStaffWrite } from "@/lib/auth";
 
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -29,7 +29,7 @@ export async function createItem(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createItem");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;
@@ -59,7 +59,7 @@ export async function updateItem(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: updateItem");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;

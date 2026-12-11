@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 
 // Everything requires a session except the login page and static assets.
-const PUBLIC_PATHS = ["/login"];
+const PUBLIC_PATHS = ["/login", "/session-expired"];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;

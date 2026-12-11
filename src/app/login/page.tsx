@@ -1,11 +1,12 @@
 import { login } from "@/actions/auth";
 import { LoginForm } from "@/components/login-form";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { safeNextPath } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const { next } = await searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; expired?: string }> }) {
+  const { next, expired } = await searchParams;
   const year = new Date().getFullYear();
   return (
     <div className="grid min-h-screen bg-bg lg:grid-cols-[1.05fr_1fr]">
@@ -61,8 +62,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               <h1 className="mt-3 font-display text-[40px] font-semibold leading-[1.05] text-heading">Sign in to MediaSync</h1>
               <p className="mt-3 text-sm text-muted">Use your Mindset Media work email to continue.</p>
             </div>
+            {expired && (
+              <div className="ms-rise mt-6 rounded-xl border border-teal/30 bg-teal/10 px-4 py-3 text-sm text-heading">
+                Your session has ended. Please sign in again.
+              </div>
+            )}
             <div className="ms-rise ms-rise-2 mt-9">
-              <LoginForm action={login} next={next ?? "/"} />
+              <LoginForm action={login} next={safeNextPath(next)} />
             </div>
             <p className="ms-rise ms-rise-3 mt-8 text-center text-xs text-muted">
               Need access or forgot your password? Ask your MediaSync administrator.

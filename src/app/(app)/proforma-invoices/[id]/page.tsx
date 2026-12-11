@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { canAccessProforma } from "@/lib/scope";
+import { getSession } from "@/lib/auth";
+import { isSalesperson } from "@/lib/session";
 import { notFound } from "next/navigation";
 import { and, eq, asc } from "drizzle-orm";
 import { db } from "@/db";
@@ -17,6 +20,8 @@ export default async function ProformaDetail({ params }: { params: Promise<{ id:
   const { id } = await params;
   const proId = Number(id);
   if (!Number.isInteger(proId)) notFound();
+  const session = await getSession();
+  if (!(await canAccessProforma(session, proId))) notFound();
 
   const [doc] = await db
     .select()
@@ -53,7 +58,7 @@ export default async function ProformaDetail({ params }: { params: Promise<{ id:
             {doc.status === "sent" && (
               <form action={reopen}><button className="inline-flex h-10 items-center rounded-lg border border-line-2 bg-surface px-4 text-sm font-medium text-fg hover:bg-bg">Reopen draft</button></form>
             )}
-            {!isConverted && doc.status !== "cancelled" && (
+            {!isConverted && doc.status !== "cancelled" && !isSalesperson(session?.role) && (
               <form action={toInvoice}><button className="inline-flex h-10 items-center rounded-lg bg-teal px-4 text-sm font-medium text-white hover:opacity-90">Issue Tax Invoice</button></form>
             )}
           </div>

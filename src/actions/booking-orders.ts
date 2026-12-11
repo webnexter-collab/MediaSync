@@ -5,7 +5,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { bookingOrders, bookingOrderLines, documents, documentLines } from "@/db/schema";
-import { assertCanWrite, assertCanApprove, getSession } from "@/lib/auth";
+import { assertCanWrite, assertCanApprove, assertStaffWrite } from "@/lib/auth";
+import { canAccessBookingOrder, salespersonIdForEmail } from "@/lib/scope";
+import { isSalesperson, type SessionUser } from "@/lib/session";
+import { audit } from "@/lib/audit";
 import { bookingOrderSchema, type FormState, type BookingOrderInput } from "@/lib/validators";
 import { toFils } from "@/lib/money";
 import { computeBoLine, computeBoTotals } from "@/lib/booking-order";
@@ -108,11 +111,11 @@ function headerTotals(data: BookingOrderInput) {
 }
 
 export async function createBookingOrder(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  const session = await assertCanWrite();
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;
-  const session = await getSession();
+  const ownSp = await forcedSalesperson(session);
   const t = headerTotals(data);
   const exchangeRate = await getRateToBase(data.currency, COMPANY_ID);
 
@@ -137,7 +140,7 @@ export async function createBookingOrder(_prev: FormState, formData: FormData): 
           campaign: data.campaign,
           medium: data.medium,
           businessUnitId: data.businessUnitId,
-          salespersonId: data.salespersonId,
+          salespersonId: ownSp !== undefined ? ownSp : data.salespersonId,
           industryId: data.industryId,
           agencyAccountId: data.agencyAccountId,
           clientAccountId: data.clientAccountId,
@@ -183,7 +186,9 @@ export async function updateBookingOrder(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  const session = await assertCanWrite();
+  if (!(await canAccessBookingOrder(session, id))) return { ok: false, message: "You can only edit your own booking orders." };
+  const ownSp = await forcedSalesperson(session);
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;
@@ -206,7 +211,7 @@ export async function updateBookingOrder(
           campaign: data.campaign,
           medium: data.medium,
           businessUnitId: data.businessUnitId,
-          salespersonId: data.salespersonId,
+          salespersonId: ownSp !== undefined ? ownSp : data.salespersonId,
           industryId: data.industryId,
           agencyAccountId: data.agencyAccountId,
           clientAccountId: data.clientAccountId,
@@ -253,7 +258,8 @@ export async function updateBookingOrder(
  * totals reconcile with the BO. Marks the BO 'invoiced'.
  */
 export async function convertBookingOrderToInvoice(boId: number): Promise<void> {
-  await assertCanWrite();
+  const session = await assertStaffWrite("convert booking order to tax invoice");
+  await audit({ action: "bo.converted_invoice", userId: session.userId, email: session.email, entity: "booking_order", entityId: boId });
 
   const [bo] = await db
     .select()
@@ -382,7 +388,8 @@ export async function convertBookingOrderToInvoice(boId: number): Promise<void> 
  * not a tax document. The client later gets a Tax Invoice.
  */
 export async function convertBookingOrderToProforma(boId: number): Promise<void> {
-  await assertCanWrite();
+  const session = await assertCanWrite();
+  if (!(await canAccessBookingOrder(session, boId))) throw new Error("You can only use your own booking orders.");
 
   const [bo] = await db
     .select()
@@ -428,6 +435,7 @@ export async function convertBookingOrderToProforma(boId: number): Promise<void>
         .values({
           companyId: COMPANY_ID,
           type: "proforma_invoice",
+          createdBy: session.userId,
           number,
           partyType: "customer",
           customerId: bo.clientAccountId ?? bo.accountId,
@@ -471,7 +479,9 @@ export async function setBookingOrderStatus(
   id: number,
   status: "draft" | "sent" | "confirmed" | "cancelled",
 ) {
-  await assertCanWrite();
+  const session = await assertCanWrite();
+  if (!(await canAccessBookingOrder(session, id))) throw new Error("You can only change your own booking orders.");
+  await audit({ action: "bo.status_changed", userId: session.userId, email: session.email, entity: "booking_order", entityId: id, detail: status });
   await db
     .update(bookingOrders)
     .set({ status, updatedAt: new Date() })
@@ -489,7 +499,8 @@ export async function setBookingOrderStatus(
 
 /** Sales submits a draft for the Account Group Manager to approve. */
 export async function submitBookingOrderForApproval(id: number) {
-  await assertCanWrite();
+  const session = await assertCanWrite();
+  if (!(await canAccessBookingOrder(session, id))) throw new Error("You can only submit your own booking orders.");
   await db
     .update(bookingOrders)
     .set({ status: "pending_approval", submittedAt: new Date(), updatedAt: new Date() })
@@ -502,6 +513,7 @@ export async function submitBookingOrderForApproval(id: number) {
 /** Account Group Manager approves a submitted BO. */
 export async function approveBookingOrder(id: number) {
   const session = await assertCanApprove();
+  await audit({ action: "bo.approved", userId: session.userId, email: session.email, entity: "booking_order", entityId: id });
   await db
     .update(bookingOrders)
     .set({ status: "approved", approvedBy: session.userId, approvedAt: new Date(), updatedAt: new Date() })
@@ -513,7 +525,8 @@ export async function approveBookingOrder(id: number) {
 
 /** Account Group Manager sends a submitted BO back to draft for revision. */
 export async function rejectBookingOrder(id: number) {
-  await assertCanApprove();
+  const session = await assertCanApprove();
+  await audit({ action: "bo.rejected", userId: session.userId, email: session.email, entity: "booking_order", entityId: id });
   await db
     .update(bookingOrders)
     .set({ status: "draft", submittedAt: null, updatedAt: new Date() })
@@ -521,4 +534,10 @@ export async function rejectBookingOrder(id: number) {
   revalidatePath(`/booking-orders/${id}`);
   revalidatePath("/booking-orders");
   revalidatePath("/tracker");
+}
+
+/** Sales logins always book under their own salesperson record; other roles pick freely (undefined). */
+async function forcedSalesperson(session: SessionUser): Promise<number | null | undefined> {
+  if (!isSalesperson(session.role)) return undefined;
+  return salespersonIdForEmail(session.email);
 }

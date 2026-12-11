@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { proformaScope } from "@/lib/scope";
+import { getSession } from "@/lib/auth";
 import { desc, eq, and } from "drizzle-orm";
 import { db } from "@/db";
 import { documents, customers } from "@/db/schema";
@@ -25,7 +27,7 @@ export default async function ProformaInvoicesPage() {
       })
       .from(documents)
       .leftJoin(customers, eq(documents.customerId, customers.id))
-      .where(and(eq(documents.companyId, COMPANY_ID), eq(documents.type, "proforma_invoice")))
+      .where(and(eq(documents.companyId, COMPANY_ID), eq(documents.type, "proforma_invoice"), await proformaScope(await getSession())))
       .orderBy(desc(documents.id))
       .limit(200);
   } catch {

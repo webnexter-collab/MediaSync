@@ -62,7 +62,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
           </div>
           <div className="col-span-2">
             <label className="mb-1.5 block text-sm font-medium">Temporary password</label>
-            <input name="password" type="text" autoComplete="off" className="field h-10 w-full rounded-lg border border-line-2 bg-surface px-3 text-sm" placeholder="At least 6 characters" />
+            <input name="password" type="text" autoComplete="off" minLength={10} className="field h-10 w-full rounded-lg border border-line-2 bg-surface px-3 text-sm" placeholder="At least 10 characters" />
           </div>
           <div>
             <label className="mb-1.5 block text-sm font-medium">Role</label>
@@ -118,7 +118,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
                         </div>
                         <div>
                           <label className="mb-1 block text-[10px] uppercase tracking-wide text-muted">New password</label>
-                          <input name="password" type="text" autoComplete="off" placeholder="optional" className={inp + " w-36"} />
+                          <input name="password" type="text" autoComplete="off" minLength={10} placeholder="optional, 10+ chars" className={inp + " w-36"} />
                         </div>
                         <label className="flex h-9 items-center gap-1.5 text-xs text-muted"><input type="checkbox" name="isActive" defaultChecked={u.isActive} /> Active</label>
                         <div className="flex gap-2">

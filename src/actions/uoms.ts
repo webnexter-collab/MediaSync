@@ -4,7 +4,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { uoms } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
+import { assertAdmin } from "@/lib/auth";
 import { mediaTypeValues } from "@/lib/validators";
 
 const COMPANY_ID = 1;
@@ -16,7 +16,7 @@ function mediaJson(formData: FormData): string | null {
 }
 
 export async function createUom(formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: createUom");
   const name = String(formData.get("name") ?? "").trim();
   if (!name) return;
   const [{ next }] = await db
@@ -31,7 +31,7 @@ export async function createUom(formData: FormData): Promise<void> {
 }
 
 export async function updateUom(id: number, formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateUom");
   const name = String(formData.get("name") ?? "").trim();
   if (!name) return;
   await db
@@ -42,7 +42,7 @@ export async function updateUom(id: number, formData: FormData): Promise<void> {
 }
 
 export async function deleteUom(id: number): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: deleteUom");
   await db.delete(uoms).where(and(eq(uoms.id, id), eq(uoms.companyId, COMPANY_ID)));
   revalidatePath("/uoms");
 }

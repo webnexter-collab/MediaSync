@@ -1,6 +1,6 @@
 "use server";
 
-import { assertCanWrite } from "@/lib/auth";
+import { assertStaffWrite } from "@/lib/auth";
 
 import { and, eq, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -37,7 +37,7 @@ function parse(formData: FormData): { ok: true; data: ReceiptInput } | { ok: fal
 }
 
 export async function createReceipt(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createReceipt");
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;

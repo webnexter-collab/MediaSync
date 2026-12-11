@@ -4,7 +4,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { businessUnits, agencyGroups, salespeople, industries, salesTargets, industryCategories } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
+import { assertCanWrite, assertAdmin } from "@/lib/auth";
 import { canManageTargets } from "@/lib/session";
 import { toFils } from "@/lib/money";
 
@@ -18,7 +18,7 @@ const numOrNull = (fd: FormData, k: string) => {
 /* ----------------------------- Business Units ----------------------------- */
 
 export async function createBusinessUnit(formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: createBusinessUnit");
   const name = str(formData, "name");
   const code = str(formData, "code").toUpperCase();
   if (!name || !code) return;
@@ -41,7 +41,7 @@ export async function createBusinessUnit(formData: FormData): Promise<void> {
 }
 
 export async function updateBusinessUnit(id: number, formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateBusinessUnit");
   const name = str(formData, "name");
   const code = str(formData, "code").toUpperCase();
   if (!name || !code) return;
@@ -61,7 +61,7 @@ export async function updateBusinessUnit(id: number, formData: FormData): Promis
 /* ------------------------------ Agency Groups ----------------------------- */
 
 export async function createAgencyGroup(formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: createAgencyGroup");
   const name = str(formData, "name");
   if (!name) return;
   await db
@@ -72,7 +72,7 @@ export async function createAgencyGroup(formData: FormData): Promise<void> {
 }
 
 export async function updateAgencyGroup(id: number, formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateAgencyGroup");
   const name = str(formData, "name");
   if (!name) return;
   await db
@@ -83,7 +83,7 @@ export async function updateAgencyGroup(id: number, formData: FormData): Promise
 }
 
 export async function deleteAgencyGroup(id: number): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: deleteAgencyGroup");
   await db.delete(agencyGroups).where(and(eq(agencyGroups.id, id), eq(agencyGroups.companyId, COMPANY_ID)));
   revalidatePath("/agency-groups");
 }
@@ -91,7 +91,7 @@ export async function deleteAgencyGroup(id: number): Promise<void> {
 /* ------------------------------- Industries ------------------------------- */
 
 export async function createIndustry(formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: createIndustry");
   const name = str(formData, "name");
   if (!name) return;
   await db
@@ -102,7 +102,7 @@ export async function createIndustry(formData: FormData): Promise<void> {
 }
 
 export async function updateIndustry(id: number, formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateIndustry");
   const name = str(formData, "name");
   if (!name) return;
   await db
@@ -113,7 +113,7 @@ export async function updateIndustry(id: number, formData: FormData): Promise<vo
 }
 
 export async function deleteIndustry(id: number): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: deleteIndustry");
   await db.delete(industries).where(and(eq(industries.id, id), eq(industries.companyId, COMPANY_ID)));
   revalidatePath("/industries");
 }
@@ -121,7 +121,7 @@ export async function deleteIndustry(id: number): Promise<void> {
 /* ------------------------------- Salespeople ------------------------------ */
 
 export async function createSalesperson(formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: createSalesperson");
   const name = str(formData, "name");
   if (!name) return;
   await db.insert(salespeople).values({
@@ -134,7 +134,7 @@ export async function createSalesperson(formData: FormData): Promise<void> {
 }
 
 export async function updateSalesperson(id: number, formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateSalesperson");
   const name = str(formData, "name");
   if (!name) return;
   await db
@@ -198,7 +198,7 @@ export async function saveSalesTargets(
 /* --------------------------- Industry Categories -------------------------- */
 
 export async function createCategory(industryId: number, formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: createCategory");
   const name = str(formData, "name");
   if (!name) return;
   await db.insert(industryCategories).values({ companyId: COMPANY_ID, industryId, name }).onConflictDoNothing();
@@ -206,7 +206,7 @@ export async function createCategory(industryId: number, formData: FormData): Pr
 }
 
 export async function updateCategory(id: number, formData: FormData): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateCategory");
   const name = str(formData, "name");
   if (!name) return;
   await db
@@ -217,7 +217,7 @@ export async function updateCategory(id: number, formData: FormData): Promise<vo
 }
 
 export async function deleteCategory(id: number): Promise<void> {
-  await assertCanWrite();
+  await assertAdmin("admin: deleteCategory");
   await db.delete(industryCategories).where(and(eq(industryCategories.id, id), eq(industryCategories.companyId, COMPANY_ID)));
   revalidatePath("/industries");
 }

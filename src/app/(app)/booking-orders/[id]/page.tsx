@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { canAccessBookingOrder } from "@/lib/scope";
+import { isSalesperson } from "@/lib/session";
 import { notFound } from "next/navigation";
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
@@ -28,6 +30,7 @@ export default async function BookingOrderView({ params }: { params: Promise<{ i
   const { id } = await params;
   const boId = Number(id);
   if (!Number.isInteger(boId)) notFound();
+  if (!(await canAccessBookingOrder(await getSession(), boId))) notFound();
 
   const [bo] = await db.select().from(bookingOrders).where(and(eq(bookingOrders.id, boId), eq(bookingOrders.companyId, COMPANY_ID))).limit(1);
   if (!bo) notFound();
@@ -94,7 +97,7 @@ export default async function BookingOrderView({ params }: { params: Promise<{ i
         {(bo.status === "approved" || bo.status === "sent" || bo.status === "confirmed") && (
           <form action={convertBookingOrderToProforma.bind(null, bo.id)}><button className="rounded-lg border border-teal/40 bg-surface px-3 py-1.5 text-xs font-medium text-teal-ink hover:bg-teal/5">Create Proforma</button></form>
         )}
-        {(bo.status === "approved" || bo.status === "sent" || bo.status === "confirmed") && (
+        {(bo.status === "approved" || bo.status === "sent" || bo.status === "confirmed") && !isSalesperson(session?.role) && (
           <form action={convertBookingOrderToInvoice.bind(null, bo.id)}><button className="rounded-lg bg-teal px-3 py-1.5 text-xs font-medium text-white hover:opacity-90">Create Invoice</button></form>
         )}
         {bo.status !== "cancelled" && bo.status !== "invoiced" && (

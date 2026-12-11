@@ -1,4 +1,5 @@
 import { and, eq, asc } from "drizzle-orm";
+import { canAccessProforma } from "@/lib/scope";
 import { db } from "@/db";
 import { getSession } from "@/lib/auth";
 import { documents, documentLines, customers, companies } from "@/db/schema";
@@ -17,6 +18,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const proId = Number(id);
   if (!Number.isInteger(proId)) return new Response("Not found", { status: 404 });
+  if (!(await canAccessProforma(session, proId))) return new Response("Not found", { status: 404 });
 
   const [doc] = await db
     .select()

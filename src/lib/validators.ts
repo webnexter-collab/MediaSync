@@ -104,6 +104,8 @@ export type ContactInput = z.infer<typeof contactSchema>;
 export type FormState = {
   ok: boolean;
   message?: string;
+  /** Echoed field values to refill a form after a failed submit (never passwords). */
+  values?: Record<string, string>;
   errors?: Record<string, string[]>;
 };
 

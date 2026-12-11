@@ -7,7 +7,7 @@ import {
   Banknote, Users, Building2, Package, Landmark, TrendingUp, TrendingDown,
   FileUser, FileBox, ShieldCheck, LogOut, Settings, X, Megaphone, Coins,
   Percent, ClipboardList, Tags, Contact, UserRound, Ruler,
-  Globe, Factory, Network, Target, Table2, BarChart3, SlidersHorizontal, PieChart, Wallet, IdCard, type LucideIcon,
+  Globe, Factory, Network, Target, Table2, BarChart3, SlidersHorizontal, PieChart, Wallet, IdCard, ScrollText, type LucideIcon,
 } from "lucide-react";
 import { logout } from "@/actions/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -82,6 +82,7 @@ const groups: Group[] = [
     { href: "/tax-rules", label: "Tax Rules", icon: Percent },
     { href: "/uoms", label: "Units (UOM)", icon: Ruler },
     { href: "/admin/users", label: "Users", icon: ShieldCheck },
+    { href: "/admin/audit-log", label: "Security Log", icon: ScrollText },
   ]},
 ];
 

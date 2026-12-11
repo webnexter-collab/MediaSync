@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { mediaChannels } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
+import { assertAdmin } from "@/lib/auth";
 import { mediaChannelSchema, type FormState } from "@/lib/validators";
 import { describeDbError, isUniqueViolation } from "@/lib/db-error";
 
@@ -25,7 +25,7 @@ function parse(formData: FormData) {
 }
 
 export async function createMediaChannel(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertAdmin("admin: createMediaChannel");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;
@@ -55,7 +55,7 @@ export async function updateMediaChannel(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateMediaChannel");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;

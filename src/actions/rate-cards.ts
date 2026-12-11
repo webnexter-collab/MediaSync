@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { rateCards, rateCardItems } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
+import { assertStaffWrite } from "@/lib/auth";
 import { rateCardSchema, rateCardItemSchema, type FormState } from "@/lib/validators";
 import { toFils } from "@/lib/money";
 import { describeDbError } from "@/lib/db-error";
@@ -25,7 +25,7 @@ function parseCard(formData: FormData) {
 }
 
 export async function createRateCard(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createRateCard");
   const parsed = parseCard(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;
@@ -57,7 +57,7 @@ export async function updateRateCard(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: updateRateCard");
   const parsed = parseCard(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;
@@ -86,7 +86,7 @@ export async function addRateCardItem(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: addRateCardItem");
   const parsed = rateCardItemSchema.safeParse({
     mediaType: formData.get("mediaType") || "digital",
     channelId: formData.get("channelId"),
@@ -124,7 +124,7 @@ export async function addRateCardItem(
 }
 
 export async function deleteRateCardItem(id: number, rateCardId: number) {
-  await assertCanWrite();
+  await assertStaffWrite("staff: deleteRateCardItem");
   await db.delete(rateCardItems).where(eq(rateCardItems.id, id));
   revalidatePath(`/rate-cards/${rateCardId}`);
 }

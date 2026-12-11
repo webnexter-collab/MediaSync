@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { currencies, fxRates } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
+import { assertAdmin } from "@/lib/auth";
 import { currencySchema, type FormState } from "@/lib/validators";
 import { describeDbError, isUniqueViolation } from "@/lib/db-error";
 
@@ -25,7 +25,7 @@ function parse(formData: FormData) {
 const TODAY = () => new Date().toISOString().slice(0, 10);
 
 export async function createCurrency(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertAdmin("admin: createCurrency");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;
@@ -58,7 +58,7 @@ export async function updateCurrency(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  await assertCanWrite();
+  await assertAdmin("admin: updateCurrency");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;

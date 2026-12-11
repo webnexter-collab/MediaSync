@@ -178,6 +178,8 @@ export const users = pgTable(
     passwordHash: text("password_hash"), // omit if using a NextAuth OAuth adapter
     role: userRoleEnum("role").default("viewer").notNull(),
     isActive: boolean("is_active").default(true).notNull(),
+    // Bumped on password change / deactivation; sessions signed with an older value stop working.
+    sessionVersion: integer("session_version").default(0).notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
   (t) => ({
@@ -992,5 +994,29 @@ export const expenses = pgTable(
   },
   (t) => ({
     expenseDateIdx: index("expense_date_idx").on(t.companyId, t.expenseDate),
+  }),
+);
+
+/* ---------------- Security audit log ---------------- */
+
+export const auditLogs = pgTable(
+  "audit_logs",
+  {
+    id: serial("id").primaryKey(),
+    companyId: integer("company_id").default(1).notNull(),
+    userId: integer("user_id"),
+    email: varchar("email", { length: 160 }),
+    // e.g. login.success, login.failed, login.locked, access.denied, user.updated, bo.approved
+    action: varchar("action", { length: 60 }).notNull(),
+    entity: varchar("entity", { length: 60 }),
+    entityId: varchar("entity_id", { length: 60 }),
+    detail: text("detail"),
+    ip: varchar("ip", { length: 64 }),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => ({
+    auditActionIdx: index("audit_action_idx").on(t.action, t.createdAt),
+    auditEmailIdx: index("audit_email_idx").on(t.email, t.createdAt),
+    auditCreatedIdx: index("audit_created_idx").on(t.createdAt),
   }),
 );

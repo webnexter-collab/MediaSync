@@ -5,7 +5,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { documents, documentLines } from "@/db/schema";
-import { assertCanWrite } from "@/lib/auth";
+import { assertCanWrite, assertStaffWrite } from "@/lib/auth";
+import { canAccessProforma } from "@/lib/scope";
+import { audit } from "@/lib/audit";
 import { nextNumber } from "@/lib/numbering";
 import { invoiceSchema, rateForCategory, type FormState, type InvoiceInput } from "@/lib/validators";
 import { toFils } from "@/lib/money";
@@ -15,7 +17,7 @@ const COMPANY_ID = 1;
 
 /** Create a standalone Proforma Invoice (not from a booking order). AED, VAT shown. */
 export async function createProforma(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  const session = await assertCanWrite();
   let rawLines: unknown = [];
   try {
     rawLines = JSON.parse(String(formData.get("lines") ?? "[]"));
@@ -57,6 +59,7 @@ export async function createProforma(_prev: FormState, formData: FormData): Prom
           number,
           partyType: "customer",
           customerId: data.customerId,
+          createdBy: session.userId,
           status: "draft",
           issueDate: data.issueDate,
           dueDate: data.dueDate ?? null,
@@ -98,7 +101,8 @@ export async function setProformaStatus(
   id: number,
   status: "draft" | "sent" | "cancelled",
 ) {
-  await assertCanWrite();
+  const session = await assertCanWrite();
+  if (!(await canAccessProforma(session, id))) throw new Error("You can only change your own proformas.");
   await db
     .update(documents)
     .set({ status, updatedAt: new Date() })
@@ -113,7 +117,8 @@ export async function setProformaStatus(
  * marks the proforma 'converted'.
  */
 export async function convertProformaToTaxInvoice(proformaId: number): Promise<void> {
-  await assertCanWrite();
+  const session = await assertStaffWrite("convert proforma to tax invoice");
+  await audit({ action: "proforma.converted_invoice", userId: session.userId, email: session.email, entity: "proforma", entityId: proformaId });
 
   const [pro] = await db
     .select()

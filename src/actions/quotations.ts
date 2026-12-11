@@ -1,6 +1,6 @@
 "use server";
 
-import { assertCanWrite } from "@/lib/auth";
+import { assertStaffWrite } from "@/lib/auth";
 
 import { and, eq, asc } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -77,7 +77,7 @@ function lineRows(documentId: number, data: InvoiceInput) {
 }
 
 export async function createQuotation(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: createQuotation");
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;
@@ -121,7 +121,7 @@ export async function createQuotation(_prev: FormState, formData: FormData): Pro
 }
 
 export async function updateQuotation(id: number, _prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertStaffWrite("staff: updateQuotation");
   const res = parse(formData);
   if (!res.ok) return res.state;
   const data = res.data;
@@ -161,7 +161,7 @@ export async function setQuotationStatus(
   id: number,
   status: "draft" | "sent" | "accepted" | "rejected" | "cancelled",
 ) {
-  await assertCanWrite();
+  await assertStaffWrite("staff: setQuotationStatus");
   await db
     .update(documents)
     .set({ status, updatedAt: new Date() })
@@ -172,7 +172,7 @@ export async function setQuotationStatus(
 
 /** Create an invoice from an accepted quotation, then mark the quote converted. */
 export async function convertQuotationToInvoice(id: number) {
-  await assertCanWrite();
+  await assertStaffWrite("staff: convertQuotationToInvoice");
   let newInvoiceId: number;
 
   const quote = await db

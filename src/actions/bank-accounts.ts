@@ -1,6 +1,6 @@
 "use server";
 
-import { assertCanWrite } from "@/lib/auth";
+import { assertFinanceWrite } from "@/lib/auth";
 
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -41,7 +41,7 @@ function cardCols(d: import("@/lib/validators").BankAccountInput) {
 }
 
 export async function createBankAccount(_prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertFinanceWrite("finance: createBankAccount");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;
@@ -66,7 +66,7 @@ export async function createBankAccount(_prev: FormState, formData: FormData): P
 }
 
 export async function updateBankAccount(id: number, _prev: FormState, formData: FormData): Promise<FormState> {
-  await assertCanWrite();
+  await assertFinanceWrite("finance: updateBankAccount");
   const parsed = parse(formData);
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   const d = parsed.data;

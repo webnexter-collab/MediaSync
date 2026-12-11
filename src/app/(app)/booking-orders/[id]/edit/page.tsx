@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { canAccessBookingOrder } from "@/lib/scope";
+import { getSession } from "@/lib/auth";
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { bookingOrders, bookingOrderLines } from "@/db/schema";
@@ -16,6 +18,7 @@ export default async function EditBookingOrder({ params }: { params: Promise<{ i
   const { id } = await params;
   const boId = Number(id);
   if (!Number.isInteger(boId)) notFound();
+  if (!(await canAccessBookingOrder(await getSession(), boId))) notFound();
 
   const [bo] = await db.select().from(bookingOrders).where(and(eq(bookingOrders.id, boId), eq(bookingOrders.companyId, COMPANY_ID))).limit(1);
   if (!bo) notFound();

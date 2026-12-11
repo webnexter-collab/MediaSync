@@ -7,6 +7,8 @@ export type SessionUser = {
   name: string;
   email: string;
   role: Role;
+  /** users.session_version at sign-in; a mismatch means the session was revoked. */
+  sv?: number;
 };
 
 export const SESSION_COOKIE = "mediasync_session";
@@ -41,6 +43,7 @@ export async function verifySessionToken(token: string): Promise<SessionUser | n
       name: String(payload.name ?? ""),
       email: payload.email,
       role: (payload.role as Role) ?? "demo",
+      sv: typeof payload.sv === "number" ? payload.sv : 0,
     };
   } catch {
     return null;
@@ -92,4 +95,11 @@ export function canManageConfig(role: Role | undefined): boolean {
 /** Who may SET salesperson targets — Administrators and Accounts only. */
 export function canManageTargets(role: Role | undefined): boolean {
   return role === "admin" || role === "accountant";
+}
+
+/** Only same-site relative paths may be used as a post-login redirect (blocks //evil.com, /\\evil.com). */
+export function safeNextPath(next: string | null | undefined): string {
+  const v = String(next ?? "");
+  if (!v.startsWith("/") || v.startsWith("//") || v.startsWith("/\\") || /[\r\n]/.test(v)) return "/";
+  return v;
 }

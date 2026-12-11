@@ -41,7 +41,7 @@ export function LoginForm({
         <label htmlFor="email" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">Email</label>
         <div className="relative">
           <Mail size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-          <input id="email" name="email" type="email" autoComplete="username" autoFocus className={field} placeholder="you@mindsetmedia.ae" />
+          <input id="email" name="email" type="email" autoComplete="username" autoFocus key={state.values?.email ?? ""} defaultValue={state.values?.email ?? ""} className={field} placeholder="you@mindsetmedia.ae" />
         </div>
       </div>
       <div>
