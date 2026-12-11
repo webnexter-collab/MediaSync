@@ -1,9 +1,9 @@
 import { Document, Page, Text, View, StyleSheet, renderToBuffer } from "@react-pdf/renderer";
 
-const NAVY = "#10233f";
-const TEAL = "#0e7c86";
-const MUTED = "#6b7280";
-const LINE = "#d7dbe0";
+const NAVY = "#111112";
+const TEAL = "#9a7741";
+const MUTED = "#7a746a";
+const LINE = "#e2e0da";
 
 export type DeliveryPdfData = {
   company: { name: string; trn?: string | null; address?: string | null; email?: string | null };
@@ -13,10 +13,10 @@ export type DeliveryPdfData = {
 };
 
 const s = StyleSheet.create({
-  page: { padding: 40, fontSize: 9.5, color: "#1f2733", fontFamily: "Helvetica" },
+  page: { padding: 40, fontSize: 9.5, color: "#1c1b19", fontFamily: "Helvetica" },
   between: { flexDirection: "row", justifyContent: "space-between" },
   brand: { fontSize: 20, color: NAVY, fontFamily: "Helvetica-Bold" },
-  title: { fontSize: 16, color: NAVY, fontFamily: "Helvetica-Bold", textAlign: "right" },
+  title: { fontSize: 16, color: NAVY, fontFamily: "Helvetica-Bold", textAlign: "right", letterSpacing: 1.5 },
   muted: { color: MUTED },
   label: { color: MUTED, fontSize: 8, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 },
   section: { marginTop: 18 },
@@ -37,7 +37,7 @@ const s = StyleSheet.create({
   cQty: { width: 70, textAlign: "right" },
   sign: { flexDirection: "row", justifyContent: "space-between", marginTop: 50 },
   signBox: { width: "45%" },
-  signLine: { borderTopWidth: 0.7, borderColor: "#9aa3ad", marginTop: 34, paddingTop: 4 },
+  signLine: { borderTopWidth: 0.7, borderColor: "#b5ada0", marginTop: 34, paddingTop: 4 },
   footer: { position: "absolute", bottom: 30, left: 40, right: 40, borderTopWidth: 0.5, borderColor: LINE, paddingTop: 8 },
 });
 

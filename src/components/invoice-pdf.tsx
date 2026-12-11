@@ -10,10 +10,10 @@ import {
 import { formatFils } from "@/lib/money";
 import { MINDSET_LOGO_DATA_URI } from "@/assets/mindset-logo";
 
-const NAVY = "#10233f";
-const TEAL = "#0e7c86";
-const MUTED = "#6b7280";
-const LINE = "#d7dbe0";
+const NAVY = "#111112";
+const TEAL = "#9a7741";
+const MUTED = "#7a746a";
+const LINE = "#e2e0da";
 
 export type InvoicePdfData = {
   docTitle?: string;
@@ -48,12 +48,12 @@ export type InvoicePdfData = {
 };
 
 const s = StyleSheet.create({
-  page: { padding: 40, fontSize: 9.5, color: "#1f2733", fontFamily: "Helvetica" },
+  page: { padding: 40, fontSize: 9.5, color: "#1c1b19", fontFamily: "Helvetica" },
   row: { flexDirection: "row" },
   between: { flexDirection: "row", justifyContent: "space-between" },
   logo: { width: 42, height: 42 },
   brand: { fontSize: 20, color: NAVY, fontFamily: "Helvetica-Bold" },
-  title: { fontSize: 16, color: NAVY, fontFamily: "Helvetica-Bold", textAlign: "right" },
+  title: { fontSize: 16, color: NAVY, fontFamily: "Helvetica-Bold", textAlign: "right", letterSpacing: 1.5 },
   muted: { color: MUTED },
   label: { color: MUTED, fontSize: 8, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 },
   section: { marginTop: 18 },
@@ -79,8 +79,8 @@ const s = StyleSheet.create({
   grand: {
     flexDirection: "row",
     justifyContent: "space-between",
-    borderTopWidth: 1,
-    borderColor: NAVY,
+    borderTopWidth: 1.5,
+    borderColor: TEAL,
     paddingTop: 5,
     marginTop: 4,
     fontFamily: "Helvetica-Bold",

@@ -14,7 +14,7 @@ import { sql } from "drizzle-orm";
 import { db } from "../src/db";
 import {
   businessUnits, mediaChannels, uoms, agencyGroups, customers, salespeople, industries,
-  industryCategories, bookingOrders, bookingOrderLines, suppliers, numberSequences,
+  industryCategories, bookingOrders, bookingOrderLines, suppliers, numberSequences, employees,
 } from "../src/db/schema";
 
 const COMPANY_ID = 1;
@@ -71,7 +71,25 @@ const INDUSTRY_MAP: Record<string, string> = {
   MISC: "MISCELLANEOUS",
   RETAIL: "RETAIL",
   WEBSITE: "MEDIA & PUBLISHING & ADVERTISING",
+  "BANKING & FINANCE": "BANKING & FINANCE",
+  "OIL & GAS": "OIL & GAS",
+  "REAL ESTATE": "REAL ESTATE & CONSTRUCTION",
+  HEALTHCARE: "MEDICINE & HEALTH CARE",
+  PHARMACUITACLS: "MEDICINE & HEALTH CARE",
+  "HEALTHCARE & PHARMACUITACLS": "MEDICINE & HEALTH CARE",
+  GOVERNMENT: "GOVERNMENT & PUBLIC SERVICES",
+  EDUCATION: "EDUCATIONAL INSTITUTIONS",
 };
+/** USD → AED peg used in the tracker (Net Amount AED = USD × 3.6725). */
+const USD_AED = 3.6725;
+/** Agency volume rebates confirmed in the Revenue Share sheet. */
+const VR_PCT: Record<string, string> = { PUBLICIS: "15", HAVAS: "15" };
+const EMPLOYEES = ["Shakeel", "Elias", "Mir", "Miled"];
+const SHAKEEL_EMAIL = "shakeel@mindsetmedia.me";
+/** Case/space-insensitive key for agency names. */
+const key = (v: string) => v.toLowerCase().replace(/\s+/g, " ").trim();
+/** One spelling per agency group ("Direct" and "DIRECT" are the same group). */
+const groupName = (g: string) => (g.trim().toUpperCase() === "DIRECT" ? "DIRECT" : g.trim());
 const AGENCY_ALIAS: Record<string, string> = {
   "National Network Communication": "National Network Communications",
 };
@@ -114,14 +132,14 @@ async function main() {
     const g = str(ds.getRow(r).getCell(2)); let a = str(ds.getRow(r).getCell(3));
     if (!a || !g) continue;
     a = AGENCY_ALIAS[a] ?? a;
-    groupOf.set(a.toLowerCase(), g);
+    groupOf.set(key(a), groupName(g));
   }
 
   /* ---- Read booking rows from the monthly sheets ---- */
   type Row = {
     sheet: string; platform: string; receipt: string | null; medium: string; region: string; month: string | null;
     campaign: string; industry: string; agency: string; client: string; boRef: string; start: string | null; end: string | null;
-    periodNote: string | null; currency: string; netAed: number; salesOffice: string; salesperson: string; comment: string;
+    periodNote: string | null; currency: string; netAed: number; netUsd: number; salesOffice: string; salesperson: string; comment: string;
   };
   const rows: Row[] = [];
   const MONTH_NO: Record<string, string> = { Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
@@ -143,7 +161,8 @@ async function main() {
         month: `${year}-${MONTH_NO[sn]}-01`, campaign: str(row.getCell(7)), industry: str(row.getCell(8)).toUpperCase(),
         agency, client: str(row.getCell(11)), boRef: str(row.getCell(12)), start, end,
         periodNote: start && end ? null : [startTxt, endTxt].filter(Boolean).join(" – ") || null,
-        currency: str(row.getCell(15)) || "AED", netAed: Number(str(row.getCell(16))) || 0,
+        currency: (str(row.getCell(15)) || "AED").toUpperCase(), netAed: Number(str(row.getCell(16))) || 0,
+        netUsd: Number(str(row.getCell(17))) || 0,
         salesOffice: str(row.getCell(19)), salesperson: str(row.getCell(20)), comment: str(row.getCell(21)),
       });
     }
@@ -156,7 +175,7 @@ async function main() {
     payment_allocations, payments, ledger_entries, document_lines, documents,
     booking_order_lines, booking_orders, rate_card_items, rate_cards, sales_targets, salespeople,
     contacts, customers, media_channels, suppliers, items, bank_accounts, number_sequences,
-    industry_categories, industries, agency_groups, uoms, business_units
+    industry_categories, industries, agency_groups, uoms, business_units, expenses, employees
     RESTART IDENTITY CASCADE`);
   console.log("Cleared existing data.");
 
@@ -190,13 +209,13 @@ async function main() {
   if (catValues.length) await db.insert(industryCategories).values(catValues);
 
   const groupNames = [...new Set([...groupOf.values()])];
-  const grpRows = await db.insert(agencyGroups).values(groupNames.map((name) => ({ companyId: COMPANY_ID, name })))
+  const grpRows = await db.insert(agencyGroups).values(groupNames.map((name) => ({ companyId: COMPANY_ID, name, vrPct: VR_PCT[name.toUpperCase()] ?? null })))
     .returning({ id: agencyGroups.id, name: agencyGroups.name });
   const groupId = new Map(grpRows.map((g) => [g.name, g.id]));
 
   const agencyNames = [...new Set(rows.map((r) => r.agency).filter(Boolean))].sort();
   const agencyRows = await db.insert(customers).values(agencyNames.map((name, i) => {
-    const g = groupOf.get(name.toLowerCase());
+    const g = groupOf.get(key(name));
     return {
       companyId: COMPANY_ID, code: `AGY-${String(i + 1).padStart(4, "0")}`, name, accountType: "agency" as const,
       agencyGroupId: g ? groupId.get(g) ?? null : null, businessUnitId: imiId, currency: "AED", country: "AE",
@@ -214,15 +233,21 @@ async function main() {
   const spNames = [...new Set(rows.map((r) => r.salesperson).filter(Boolean))].sort();
   const spRows = await db.insert(salespeople).values(spNames.map((name) => ({
     companyId: COMPANY_ID, name, businessUnitId: imiId,
-    email: name.toLowerCase() === "shakeel" ? "shakeel@mindsetmedia.ae" : null,
+    email: name.toLowerCase() === "shakeel" ? SHAKEEL_EMAIL : null,
   }))).returning({ id: salespeople.id, name: salespeople.name });
   const spId = new Map(spRows.map((s) => [s.name, s.id]));
+  // Shakeel's login moves to the confirmed .me address so his Sales scope keeps matching.
+  await db.execute(sql`UPDATE users SET email = ${SHAKEEL_EMAIL} WHERE lower(email) = 'shakeel@mindsetmedia.ae'
+    AND NOT EXISTS (SELECT 1 FROM users WHERE lower(email) = ${SHAKEEL_EMAIL})`);
+  await db.insert(employees).values(EMPLOYEES.map((name) => ({ companyId: COMPANY_ID, name })));
 
   /* ---- Booking orders (one confirmed BO per tracker row) ---- */
   let n = 0;
   for (const r of rows) {
     n++;
-    const netFils = Math.round(r.netAed * 100);
+    // USD bookings are stored in USD with the frozen 3.6725 rate; reports convert back to AED.
+    const isUsd = r.currency === "USD";
+    const netFils = isUsd ? Math.round((r.netUsd || r.netAed / USD_AED) * 100) : Math.round(r.netAed * 100);
     const vatFils = Math.round(netFils * 0.05);
     const assetName = assetFor(r.medium, r.platform);
     const mediaType = r.platform.toLowerCase() as MediaType;
@@ -239,7 +264,7 @@ async function main() {
       industryId: r.industry ? industryId.get(INDUSTRY_MAP[r.industry]) ?? null : null,
       region: r.region || null, salesOffice: r.salesOffice || null, clientBoRef: r.boRef || null,
       revenueMonth: r.month, startDate: r.start, endDate: r.end, periodNote: r.periodNote,
-      currency: r.currency, exchangeRate: "1", issueDate: date, receiptDate: r.receipt,
+      currency: isUsd ? "USD" : "AED", exchangeRate: isUsd ? String(USD_AED) : "1", issueDate: date, receiptDate: r.receipt,
       agencyDiscountPct: "0", vatRatePct: "5",
       totalGrossFils: netFils, lineDiscountFils: 0, agencyDiscountFils: 0, totalNetFils: netFils,
       vatFils, grandTotalFils: netFils + vatFils, totalCostFils: 0, marginFils: netFils,
@@ -257,7 +282,12 @@ async function main() {
   });
 
   const total = rows.reduce((s, r) => s + r.netAed, 0);
-  console.log(`Imported ${n} booking orders. Net AED total: ${total.toFixed(2)}`);
+  const usdRows = rows.filter((r) => r.currency === "USD").length;
+  console.log(`Imported ${n} booking orders (${usdRows} in USD). Net AED total: ${total.toFixed(2)}`);
+  for (const m of ["Sep", "Oct", "Nov", "Dec"]) {
+    const t = rows.filter((r) => r.sheet === m).reduce((s, r) => s + r.netAed, 0);
+    console.log(`  ${m}: ${t.toFixed(2)}`);
+  }
   console.log(`Masters: 3 business units, ${ASSETS.length} assets, ${UOMS.length} UOMs, ${groupNames.length} agency groups, ${agencyNames.length} agencies, ${clientNames.length} clients, ${spNames.length} salespeople.`);
   process.exit(0);
 }

@@ -145,6 +145,8 @@ export const companies = pgTable("companies", {
   email: varchar("email", { length: 160 }),
   logoUrl: text("logo_url"),
   baseCurrency: varchar("base_currency", { length: 3 }).default("AED").notNull(),
+  // Mindset's share of total revenue (the "30%" of the 30/70 revenue split).
+  revenueSharePct: numeric("revenue_share_pct", { precision: 5, scale: 2 }).default("30").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -859,6 +861,8 @@ export const agencyGroups = pgTable(
       .notNull()
       .references(() => companies.id),
     name: varchar("name", { length: 120 }).notNull(), // "SMB", "GroupM"
+    // Agency volume rebate (VR) % on spend to date; null = no VR.
+    vrPct: numeric("vr_pct", { precision: 5, scale: 2 }),
     isActive: boolean("is_active").default(true).notNull(),
   },
   (t) => ({
@@ -937,5 +941,56 @@ export const industryCategories = pgTable(
   },
   (t) => ({
     industryCategoryUq: uniqueIndex("industry_category_uq").on(t.industryId, t.name),
+  }),
+);
+
+/* ---------------- Expenses & payroll (Mindset's own costs) ---------------- */
+
+export const employees = pgTable(
+  "employees",
+  {
+    id: serial("id").primaryKey(),
+    companyId: integer("company_id")
+      .notNull()
+      .references(() => companies.id),
+    name: varchar("name", { length: 160 }).notNull(),
+    designation: varchar("designation", { length: 120 }),
+    joiningDate: date("joining_date"),
+    exitDate: date("exit_date"),
+    // Monthly pay components in fils (AED).
+    basicFils: bigint("basic_fils", { mode: "number" }).default(0).notNull(),
+    housingFils: bigint("housing_fils", { mode: "number" }).default(0).notNull(),
+    transportFils: bigint("transport_fils", { mode: "number" }).default(0).notNull(),
+    otherFils: bigint("other_fils", { mode: "number" }).default(0).notNull(),
+    visaExpiry: date("visa_expiry"),
+    insuranceExpiry: date("insurance_expiry"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => ({
+    employeeNameUq: uniqueIndex("employee_name_uq").on(t.companyId, t.name),
+  }),
+);
+
+export const expenses = pgTable(
+  "expenses",
+  {
+    id: serial("id").primaryKey(),
+    companyId: integer("company_id")
+      .notNull()
+      .references(() => companies.id),
+    description: varchar("description", { length: 240 }).notNull(),
+    // Office Rent | Office Expenses | Insurance | Visa Cost | Misc Expenses
+    category: varchar("category", { length: 60 }).notNull(),
+    expenseDate: date("expense_date").notNull(),
+    amountFils: bigint("amount_fils", { mode: "number" }).notNull(),
+    paymentMode: varchar("payment_mode", { length: 60 }),
+    paidTo: varchar("paid_to", { length: 160 }),
+    employeeId: integer("employee_id").references(() => employees.id, { onDelete: "set null" }),
+    reference: varchar("reference", { length: 120 }),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => ({
+    expenseDateIdx: index("expense_date_idx").on(t.companyId, t.expenseDate),
   }),
 );

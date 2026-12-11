@@ -1,10 +1,10 @@
 import { Document, Page, Text, View, StyleSheet, renderToBuffer } from "@react-pdf/renderer";
 import { formatFils } from "@/lib/money";
 
-const NAVY = "#10233f";
-const TEAL = "#0e7c86";
-const MUTED = "#6b7280";
-const LINE = "#d7dbe0";
+const NAVY = "#111112";
+const TEAL = "#9a7741";
+const MUTED = "#7a746a";
+const LINE = "#e2e0da";
 
 export type ReceiptPdfData = {
   docTitle?: string;
@@ -25,14 +25,14 @@ export type ReceiptPdfData = {
 };
 
 const s = StyleSheet.create({
-  page: { padding: 40, fontSize: 9.5, color: "#1f2733", fontFamily: "Helvetica" },
+  page: { padding: 40, fontSize: 9.5, color: "#1c1b19", fontFamily: "Helvetica" },
   between: { flexDirection: "row", justifyContent: "space-between" },
   brand: { fontSize: 20, color: NAVY, fontFamily: "Helvetica-Bold" },
-  title: { fontSize: 16, color: NAVY, fontFamily: "Helvetica-Bold", textAlign: "right" },
+  title: { fontSize: 16, color: NAVY, fontFamily: "Helvetica-Bold", textAlign: "right", letterSpacing: 1.5 },
   muted: { color: MUTED },
   label: { color: MUTED, fontSize: 8, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 },
   section: { marginTop: 18 },
-  amountBox: { marginTop: 16, borderWidth: 1, borderColor: NAVY, borderRadius: 6, padding: 14, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  amountBox: { marginTop: 16, borderWidth: 1.5, borderColor: TEAL, borderRadius: 6, padding: 14, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   amountBig: { fontSize: 18, color: NAVY, fontFamily: "Helvetica-Bold" },
   th: { flexDirection: "row", borderTopWidth: 1, borderBottomWidth: 1, borderColor: NAVY, paddingVertical: 5, fontFamily: "Helvetica-Bold", fontSize: 8, color: NAVY, textTransform: "uppercase" },
   td: { flexDirection: "row", paddingVertical: 5, borderBottomWidth: 0.5, borderColor: LINE },

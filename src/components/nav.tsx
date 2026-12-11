@@ -7,7 +7,7 @@ import {
   Banknote, Users, Building2, Package, Landmark, TrendingUp, TrendingDown,
   FileUser, FileBox, ShieldCheck, LogOut, Settings, X, Megaphone, Coins,
   Percent, ClipboardList, Tags, Contact, UserRound, Ruler,
-  Globe, Factory, Network, Target, Table2, BarChart3, SlidersHorizontal, type LucideIcon,
+  Globe, Factory, Network, Target, Table2, BarChart3, SlidersHorizontal, PieChart, Wallet, IdCard, type LucideIcon,
 } from "lucide-react";
 import { logout } from "@/actions/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -50,6 +50,11 @@ const groups: Group[] = [
   { title: "Purchasing", items: [
     { href: "/purchase-orders", label: "Purchase Orders", icon: ShoppingCart },
     { href: "/payments", label: "Payments", icon: Banknote, financeOnly: true },
+  ]},
+  { title: "Finance", items: [
+    { href: "/revenue-share", label: "Revenue Share", icon: PieChart, financeOnly: true },
+    { href: "/expenses", label: "Expenses", icon: Wallet, financeOnly: true },
+    { href: "/employees", label: "Payroll & Staff", icon: IdCard, financeOnly: true },
   ]},
   { title: "CRM", items: [
     { href: "/customers", label: "Accounts", icon: Users },

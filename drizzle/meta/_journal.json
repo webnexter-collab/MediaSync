@@ -99,6 +99,13 @@
       "when": 1794738016100,
       "tag": "0013_assets_categories_bo_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796997628273,
+      "tag": "0014_revenue_share_expenses",
+      "breakpoints": true
     }
   ]
 }

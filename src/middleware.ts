@@ -30,8 +30,8 @@ export async function middleware(req: NextRequest) {
 
     // Company configuration & user admin — admin only.
     const ADMIN_ONLY = ["/business-units", "/agency-groups", "/industries", "/currencies", "/tax-rules", "/uoms", "/salespeople", "/media-channels", "/admin"];
-    // Bank & cash and payments — admin or accountant only.
-    const FINANCE_ONLY = ["/bank-accounts", "/payments"];
+    // Bank & cash, payments, revenue share, expenses, payroll — admin or accountant only.
+    const FINANCE_ONLY = ["/bank-accounts", "/payments", "/revenue-share", "/expenses", "/employees"];
 
     if (startsWithAny(ADMIN_ONLY) && role !== "admin") {
       return NextResponse.redirect(new URL("/", req.url));
